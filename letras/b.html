@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="../preview.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js"></script>
+</head>
+<body>
+
+<div class="content">
+  <h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+  <div class="actions">
+    <button id="check-puzzle" class="action">Verificar respostas</button>
+    <button id="reveal-puzzle" class="action">Revelar tudo</button>
+  </div>
+
+  <div id="completion-banner" class="banner hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-message"></p>
+  </div>
+
+  <!-- B -->
+  <div class="crossword-layout">
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1" data-across="1" data-down="1" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="2" data-across="1" data-down="2" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="3" data-across="1" data-down="3" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="4" data-across="4" data-down="1" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5" data-across="5" data-down="5" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6" data-across="6" data-down="1" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="7" data-across="6" data-down="7" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="8" data-across="6" data-down="8" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="9" data-across="9" data-down="1" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="10" data-across="10" data-down="10" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="11" data-across="11" data-down="1" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="12" data-across="12" data-down="10" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="13" data-across="13" data-down="1" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="14" data-across="13" data-down="14" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="15" data-across="13" data-down="15" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-across="13" data-down="10" data-solution="B">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+      <section class="clue-section">
+        <h2>Horizontal</h2>
+        <ol class="clue-list">
+          <li id="across-1"><span class="clue-number">1.</span> Bravo! Bravo! Bravo!
+            <ul class="clue-description"><li>O alfabeto fonético da OTAN utiliza a palavra "bravo" para representar a letra B. Nesta pista, está repetida 3 vezes para representar BBB <a href="https://pt.wikipedia.org/wiki/Alfabeto_fonético_da_OTAN#Letras">[1]</a></li></ul>
+          </li>
+          <li id="across-4"><span class="clue-number">4.</span> Lado menos popular de um disco
+            <ul class="clue-description"><li>Discos de vinil possuem 2 lados, A e B, com o lado B geralmente sendo o menos popular dos dois</li></ul>
+          </li>
+          <li id="across-5"><span class="clue-number">5.</span> Baixinho, no abecedário da Xuxa
+            <ul class="clue-description"><li>B de baixinho, na famosa canção <a href="https://www.letras.mus.br/xuxa/68541/">[2]</a></li></ul>
+          </li>
+          <li id="across-6"><span class="clue-number">6.</span> Big Brother Brasil
+            <ul class="clue-description"><li>Reality show brasileiro mais conhecido como BBB <a href="https://pt.wikipedia.org/wiki/Big_Brother_Brasil">[3]</a></li></ul>
+          </li>
+          <li id="across-9"><span class="clue-number">9.</span> Carteira de motorista para carros
+            <ul class="clue-description"><li>A categoria "B" na carteira nacional de habilitacão é a que habilita a condução de carros de passeio <a href="https://pt.wikipedia.org/wiki/Carteira_Nacional_de_Habilitação#Descrição_das_categorias">[4]</a></li></ul>
+          </li>
+          <li id="across-10"><span class="clue-number">10.</span> Si
+            <ul class="clue-description"><li>Na nomenclatura de notas em língua anglo-saxônicas, o si é representado como um "B" <a href="https://pt.wikipedia.org/wiki/Nota_musical#Nomenclatura_das_notas_em_línguas_anglo-saxônicas">[5]</a></li></ul>
+          </li>
+          <li id="across-11"><span class="clue-number">11.</span> Símbolo nos produtos da Beats
+            <ul class="clue-description"><li>A marca Beats Electronics frequentemente utiliza seu logotipo, um "b" estilizado, em seus produtos <a href="https://pt.wikipedia.org/wiki/Beats_Electronics#/media/Ficheiro:Whitebeatsbydreheadphones.jpg">[6]</a></li></ul>
+          </li>
+          <li id="across-12"><span class="clue-number">12.</span> Boro
+            <ul class="clue-description"><li>Elemento químico de número atômico 5, com símbolo "B" <a href="https://pt.wikipedia.org/wiki/Boro">[7]</a></li></ul>
+          </li>
+          <li id="across-13"><span class="clue-number">13.</span> Voltar continuamente no Nintendo Switch
+            <ul class="clue-description"><li>O botão "B" é utilizado para voltar para tela anterior, no Nintendo Switch. Um jogador impaciente pode apertar várias vezes seguidas <a href="https://pt.wikipedia.org/wiki/Nintendo_Switch#/media/Ficheiro:Nintendo_Switch_Portable.png">[8]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="clue-section">
+        <h2>Vertical</h2>
+        <ol class="clue-list">
+          <li id="down-1"><span class="clue-number">1.</span> 12303291 em hexadecimal
+            <ul class="clue-description"><li>Quando convertido para hexadecimal, o número fica "BBBBBB"</li></ul>
+          </li>
+          <li id="down-2"><span class="clue-number">2.</span> Segundo ponto em um segmento de reta
+            <ul class="clue-description"><li>A letra "B" é frequentemente utilizada para representar o primeiro ponto em um segmento de reta <a href="https://pt.wikipedia.org/wiki/Reta#Segmento_de_reta#Extensões">[9]</a></li></ul>
+          </li>
+          <li id="down-3"><span class="clue-number">3.</span> bit
+            <ul class="clue-description"><li>O bit é representado com um "b" em unidades de medidas, como quilobit (kb) ou megabit (mb) <a href="https://pt.wikipedia.org/wiki/Bit">[10]</a></li></ul>
+          </li>
+          <li id="down-5"><span class="clue-number">5.</span> Queen-_, apelido de Beyoncé
+            <ul class="clue-description"><li>Queen-B é um dos apelidos da cantora <a href="https://pt.wikipedia.org/wiki/Beyoncé">[11]</a></li></ul>
+          </li>
+          <li id="down-7"><span class="clue-number">7.</span> Tipo sanguíneo, junto com A, AB e O
+            <ul class="clue-description"><li>O outro grupo sanguíneo é o B, que pode ser positivo ou negativo <a href="https://pt.wikipedia.org/wiki/Grupo_sanguíneo">[12]</a></li></ul>
+          </li>
+          <li id="down-8"><span class="clue-number">8.</span> 221_, residência de Sherlock Holmes na Baker Street
+            <ul class="clue-description"><li>221B é onde mora o detetive <a href="https://pt.wikipedia.org/wiki/221B_Baker_Street">[13]</a></li></ul>
+          </li>
+          <li id="down-10"><span class="clue-number">10.</span> -... -... -...
+            <ul class="clue-description"><li>Em código morse, o B é representado com um traço seguido de 3 pontos. Nessa dica, vemos 3 vezes o B <a href="https://pt.wikipedia.org/wiki/Código_Morse">[14]</a></li></ul>
+          </li>
+          <li id="down-14"><span class="clue-number">14.</span> Bissexuais, na sigla da diversidade
+            <ul class="clue-description"><li>É a letra B em LGBTQIAP+ <a href="https://pt.wikipedia.org/wiki/LGBT">[15]</a></li></ul>
+          </li>
+          <li id="down-15"><span class="clue-number">15.</span> Plano executado quando o primeiro falha
+            <ul class="clue-description"><li>O plano de contingência é popularmente conhecido como plano "B" <a href="https://pt.wikipedia.org/wiki/Plano_de_contingência">[16]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+    </aside>
+  </div>
+
+  <nav class="puzzle-nav">
+    <a class="preview" href="a.html">
+      <span>❮</span>
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+    <a class="preview" href="c.html">
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+      <span>❯</span>
+    </a>
+  </nav>
+
+<div id="mobile-clue">
+  <span id="mobile-clue-number"></span>
+  <span id="mobile-clue-text"></span>
+</div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="../colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

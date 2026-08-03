@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="../preview.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js"></script>
+</head>
+<body>
+
+<div class="content">
+  <h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+  <div class="actions">
+    <button id="check-puzzle" class="action">Verificar respostas</button>
+    <button id="reveal-puzzle" class="action">Revelar tudo</button>
+  </div>
+
+  <div id="completion-banner" class="banner hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-message"></p>
+  </div>
+
+  <!-- Z -->
+  <div class="crossword-layout">
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1" data-across="1" data-down="1" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="2" data-across="1" data-down="2" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="3" data-across="1" data-down="3" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="4" data-across="1" data-down="4" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5" data-across="5" data-down="4" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6" data-across="6" data-down="6" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="7" data-across="6" data-down="7" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="8" data-across="8" data-down="6" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="9" data-across="9" data-down="9" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="10" data-across="10" data-down="9" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="11" data-across="10" data-down="11" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="12" data-across="10" data-down="12" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="13" data-across="10" data-down="13" data-solution="Z">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+      <section class="clue-section">
+        <h2>Horizontal</h2>
+        <ol class="clue-list">
+          <li id="across-1"><span class="clue-number">1.</span> Onomatopeia de sono
+            <ul class="clue-description"><li>Comumente representado com a onomatopeia ZZZZ</li></ul>
+          </li>
+          <li id="across-5"><span class="clue-number">5.</span> Eixo das cotas
+            <ul class="clue-description"><li>É o eixo Z <a href="https://pt.wikipedia.org/wiki/Sistema_de_coordenadas_cartesiano">[1]</a></li></ul>
+          </li>
+          <li id="across-6"><span class="clue-number">6.</span> Banda de rock japonesa
+            <ul class="clue-description"><li>A banda é chamada apenas ZZ <a href="https://pt.wikipedia.org/wiki/ZZ_(banda)">[2]</a></li></ul>
+          </li>
+          <li id="across-8"><span class="clue-number">8.</span> Guerra mundial _, filme com Brad Pitt
+            <ul class="clue-description"><li>Chamado Guerra mundial Z <a href="https://pt.wikipedia.org/wiki/World_War_Z_(filme)">[3]</a></li></ul>
+          </li>
+          <li id="across-9"><span class="clue-number">9.</span> Símbolo para números inteiros
+            <ul class="clue-description"><li>Números inteiros são representados pela letra ℤ <a href="https://pt.wikipedia.org/wiki/Número_real">[4]</a></li></ul>
+          </li>
+          <li id="across-10"><span class="clue-number">10.</span> --.. --.. --.. --..
+            <ul class="clue-description"><li>Em código morse, o Z é representado com dois traços seguido de dois pontos. Nessa dica, vemos 4 vezes o Z <a href="https://pt.wikipedia.org/wiki/Código_Morse">[5]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="clue-section">
+        <h2>Vertical</h2>
+        <ol class="clue-list">
+          <li id="down-1"><span class="clue-number">1.</span> Thriller político vencedor do Oscar de melhor filme em língua estrangeira (1970)
+            <ul class="clue-description"><li>O filme é chamado Z <a href="https://pt.wikipedia.org/wiki/Z_(filme)">[6]</a></li></ul>
+          </li>
+          <li id="down-2"><span class="clue-number">2.</span> Geração nascida entre 1997 e 2012
+            <ul class="clue-description"><li>Conhecida como geração Z <a href="https://pt.wikipedia.org/wiki/Geração_Z">[7]</a></li></ul>
+          </li>
+          <li id="down-3"><span class="clue-number">3.</span> Dragon Ball _, sequência para série original com Goku
+            <ul class="clue-description"><li>Chamado Dragon Ball Z <a href="https://pt.wikipedia.org/wiki/Dragon_Ball_Z">[8]</a></li></ul>
+          </li>
+          <li id="down-4"><span class="clue-number">4.</span> Zezé, sem as vogais
+            <ul class="clue-description"><li>Sem as vogais, o nome Zezé ficaria apenas Zz</li></ul>
+          </li>
+          <li id="down-6"><span class="clue-number">6.</span> __ Top, banda de rock
+            <ul class="clue-description"><li>A banda é chamada ZZ Top <a href="https://pt.wikipedia.org/wiki/ZZ_Top">[9]</a></li></ul>
+          </li>
+          <li id="down-7"><span class="clue-number">7.</span> O mesmo que 2, em um display de 7 segmentos
+            <ul class="clue-description"><li>Em um display de sete segmentos, para representar a letra Z o mais próximo é o equivalente ao número 2 <a href="https://pt.wikipedia.org/wiki/Display_de_sete_segmentos">[10]</a></li></ul>
+          </li>
+          <li id="down-9"><span class="clue-number">9.</span> Zapping Zone, programa de TV da Disney nos anos 2000
+            <ul class="clue-description"><li>Conhecido também pela sigla ZZ <a href="https://pt.wikipedia.org/wiki/Zapping_Zone">[11]</a></li></ul>
+          </li>
+          <li id="down-11"><span class="clue-number">11.</span> Quantidade de prótons em um átomo
+            <ul class="clue-description"><li>Conhecido como número atômico, ou Z <a href="https://pt.wikipedia.org/wiki/Número_atómico">[12]</a></li></ul>
+          </li>
+          <li id="down-12"><span class="clue-number">12.</span> Símbolo do Zorro
+            <ul class="clue-description"><li>Personagem que cosuma desenhar um Z com sua rapieira <a href="https://pt.wikipedia.org/wiki/Zorro">[13]</a></li></ul>
+          </li>
+          <li id="down-13"><span class="clue-number">13.</span> Zum-zum-zum, no abecedário da Xuxa
+            <ul class="clue-description"><li>Z de zum-zum-zum, na famosa canção <a href="https://www.letras.mus.br/xuxa/68541/">[14]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+    </aside>
+  </div>
+
+  <nav class="puzzle-nav">
+    <a class="preview" href="y.html">
+      <span>❮</span>
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+  </nav>
+
+<div id="mobile-clue">
+  <span id="mobile-clue-number"></span>
+  <span id="mobile-clue-text"></span>
+</div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="../colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

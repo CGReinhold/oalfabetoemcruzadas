@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="../preview.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js"></script>
+</head>
+<body>
+
+<div class="content">
+  <h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+  <div class="actions">
+    <button id="check-puzzle" class="action">Verificar respostas</button>
+    <button id="reveal-puzzle" class="action">Revelar tudo</button>
+  </div>
+
+  <div id="completion-banner" class="banner hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-message"></p>
+  </div>
+
+  <!-- Q -->
+  <div class="crossword-layout">
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1" data-across="1" data-down="1" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="2" data-across="1" data-down="2" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="3" data-across="1" data-down="3" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="4" data-across="4" data-down="4" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5" data-across="5" data-down="5" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6" data-across="6" data-down="4" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="7" data-across="7" data-down="5" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="8" data-across="8" data-down="4" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="9" data-across="9" data-down="9" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="10" data-across="10" data-down="5" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="11" data-across="11" data-down="4" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="12" data-across="12" data-down="12" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="13" data-across="13" data-down="13" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="14" data-across="13" data-down="14" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="15" data-across="15" data-down="15" data-solution="Q">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+      <section class="clue-section">
+        <h2>Horizontal</h2>
+        <ol class="clue-list">
+          <li id="across-1"><span class="clue-number">1.</span> Fundo de investimento mais popular da Invesco
+            <ul class="clue-description"><li>Conhecido como QQQ <a href="https://pt.wikipedia.org/wiki/NASDAQ#Nasdaq-100">[1]</a></li></ul>
+          </li>
+          <li id="across-4"><span class="clue-number">4.</span> Letra de 6 pontos no Scrabble
+            <ul class="clue-description"><li>A letra Q é a única que vale 6 pontos no Scrabble <a href="https://pt.wikipedia.org/wiki/Scrabble#Distribuição_das_letras">[2]</a></li></ul>
+          </li>
+          <li id="across-5"><span class="clue-number">5.</span> Quero-quero, no abecedário da Xuxa
+            <ul class="clue-description"><li>Q de quero-quero, na famosa canção <a href="https://www.letras.mus.br/xuxa/68541/">[3]</a></li></ul>
+          </li>
+          <li id="across-6"><span class="clue-number">6.</span> Tag HTML para citação
+            <ul class="clue-description"><li>O elemento citação no HTML é representado pela tag &lt;q&gt; <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/q">[4]</a></li></ul>
+          </li>
+          <li id="across-7"><span class="clue-number">7.</span> Símbolo em objetos de prata de Londres forjados em 1593
+            <ul class="clue-description"><li>Na Europa, produtos de prata possuem uma marca para identificação, e em Londres, cada ano possui uma marca específica utilizando letras. Em 1593 a letra usada era q <a href="https://www.silvermakersmarks.co.uk/Dates/London/Cycle%201578-1597.html">[5]</a></li></ul>
+          </li>
+          <li id="across-8"><span class="clue-number">8.</span> _-tip, nome popular em inglês para cotonete
+            <ul class="clue-description"><li>Em inglês, traduzido para Q-tip</li></ul>
+          </li>
+          <li id="across-9"><span class="clue-number">9.</span> Queer, na sigla da diversidade
+            <ul class="clue-description"><li>É a letra Q em LGBTQIAP+ <a href="https://pt.wikipedia.org/wiki/LGBT">[6]</a></li></ul>
+          </li>
+          <li id="across-10"><span class="clue-number">10.</span> Letra utilizada para identificar cada quarto do ano
+            <ul class="clue-description"><li>Geralmente é utilizado a letra Q, como em Q1, Q2, Q3 e Q4</li></ul>
+          </li>
+          <li id="across-11"><span class="clue-number">11.</span> Símbolo para números racionais
+            <ul class="clue-description"><li>Números racionais são representados pela letra ℚ <a href="https://pt.wikipedia.org/wiki/Número_natural">[7]</a></li></ul>
+          </li>
+          <li id="across-12"><span class="clue-number">12.</span> Primeira letra em um teclado comum
+            <ul class="clue-description"><li>Teclados comuns começam com as letras QWERTY, sendo Q a primeira <a href="https://pt.wikipedia.org/wiki/QWERTY">[8]</a></li></ul>
+          </li>
+          <li id="across-13"><span class="clue-number">13.</span> Abreviação para "quick question"
+            <ul class="clue-description"><li>Abreviado para QQ</li></ul>
+          </li>
+          <li id="across-15"><span class="clue-number">15.</span> Indicador de dama no xadrez, em notação internacional
+            <ul class="clue-description"><li>Na notação internacional, a rainha é representado por Q no xadrez <a href="https://pt.wikipedia.org/wiki/Notação_algébrica_de_xadrez#Nomeando_as_peças">[9]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="clue-section">
+        <h2>Vertical</h2>
+        <ol class="clue-list">
+          <li id="down-1"><span class="clue-number">1.</span> Abreviação de "quê"
+            <ul class="clue-description"><li>Abreviado com um simples q</li></ul>
+          </li>
+          <li id="down-2"><span class="clue-number">2.</span> Logo do site Quora
+            <ul class="clue-description"><li>O site Quora possui a letra Q como logo simplificado <a href="https://pt.wikipedia.org/wiki/Quora">[10]</a></li></ul>
+          </li>
+          <li id="down-3"><span class="clue-number">3.</span> Símbolo para quetta (10<sup>30</sup>), ou quecto (10<sup>-30</sup>) no sistema internacional de unidades
+            <ul class="clue-description"><li>Os simbolos usados são Q para o primeiro, e q para o segundo <a href="https://pt.wikipedia.org/wiki/Quetta_(prefixo)">[11]</a></li></ul>
+          </li>
+          <li id="down-4"><span class="clue-number">4.</span> Quadra de rainhas, no pôquer
+            <ul class="clue-description"><li>Num baralho francês, a rainha é representado por um Q. Uma quadra de rainhas seriam 4 vezes o Q <a href="https://pt.wikipedia.org/wiki/Baralho#/media/Ficheiro:Queen_of_clubs_en.svg">[12]</a></li></ul>
+          </li>
+          <li id="down-5"><span class="clue-number">5.</span> --.- --.- --.-
+            <ul class="clue-description"><li>Em código morse, o Q é representado com dois traços seguido de um ponto, seguido de um traço. Nessa dica, vemos 3 vez o Q <a href="https://pt.wikipedia.org/wiki/Código_Morse">[13]</a></li></ul>
+          </li>
+          <li id="down-9"><span class="clue-number">9.</span> ⠟
+            <ul class="clue-description"><li>No sistema de escrita braile, a letra Q é representada por ⠟ <a href="https://pt.wikipedia.org/wiki/Braille">[14]</a></li></ul>
+          </li>
+          <li id="down-12"><span class="clue-number">12.</span> Quebec, no alfabeto fonético NATO
+            <ul class="clue-description"><li>O alfabeto fonético da OTAN utiliza a palavra "quebec" para representar a letra Q <a href="https://pt.wikipedia.org/wiki/Alfabeto_fonético_da_OTAN#Letras">[15]</a></li></ul>
+          </li>
+          <li id="down-13"><span class="clue-number">13.</span> Entidade onipotente, sarcástica e enigmática da franquia Star Trek
+            <ul class="clue-description"><li>Q é o nome do personagem <a href="https://pt.wikipedia.org/wiki/Q_(Star_Trek)">[16]</a></li></ul>
+          </li>
+          <li id="down-14"><span class="clue-number">14.</span> Símbolo para moeda guatemalteca
+            <ul class="clue-description"><li>O Quetzal é a moeda da Guatemala, representada com o símbolo Q <a href="https://pt.wikipedia.org/wiki/Quetzal_(moeda)">[17]</a></li></ul>
+          </li>
+          <li id="down-15"><span class="clue-number">15.</span> Junto com "J", letra ausente na tabela periódica
+            <ul class="clue-description"><li>As letras ausente na tabela periódica são J e Q <a href="https://pt.wikipedia.org/wiki/Tabela_periódica#/media/Ficheiro:Periodic_table_large-pt_BR.svg">[18]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+    </aside>
+  </div>
+
+  <nav class="puzzle-nav">
+    <a class="preview" href="p.html">
+      <span>❮</span>
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+    <a class="preview" href="r.html">
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+      <span>❯</span>
+    </a>
+  </nav>
+
+<div id="mobile-clue">
+  <span id="mobile-clue-number"></span>
+  <span id="mobile-clue-text"></span>
+</div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="../colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

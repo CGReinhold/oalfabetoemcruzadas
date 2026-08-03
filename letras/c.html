@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="../preview.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js"></script>
+</head>
+<body>
+
+<div class="content">
+  <h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+  <div class="actions">
+    <button id="check-puzzle" class="action">Verificar respostas</button>
+    <button id="reveal-puzzle" class="action">Revelar tudo</button>
+  </div>
+
+  <div id="completion-banner" class="banner hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-message"></p>
+  </div>
+
+  <!-- C -->
+  <div class="crossword-layout">
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1" data-across="1" data-down="1" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="2" data-across="1" data-down="2" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="3" data-across="1" data-down="3" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="4" data-across="4" data-down="4" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5" data-across="5" data-down="4" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6" data-across="6" data-down="4" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="7" data-across="7" data-down="4" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="8" data-across="8" data-down="8" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="9" data-across="8" data-down="9" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="10" data-across="8" data-down="10" data-solution="C">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+      <section class="clue-section">
+        <h2>Horizontal</h2>
+        <ol class="clue-list">
+          <li id="across-1"><span class="clue-number">1.</span> Chaos Computer Club
+            <ul class="clue-description"><li>Maior associação europeia de hackers, também conhecida como CCC <a href="https://pt.wikipedia.org/wiki/Chaos_Computer_Club">[1]</a></li></ul>
+          </li>
+          <li id="across-4"><span class="clue-number">4.</span> Dó
+            <ul class="clue-description"><li>Na nomenclatura de notas em língua anglo-saxônicas, o dó é representado como um "C" <a href="https://pt.wikipedia.org/wiki/Nota_musical#Nomenclatura_das_notas_em_línguas_anglo-saxônicas">[2]</a></li></ul>
+          </li>
+          <li id="across-5"><span class="clue-number">5.</span> Coração, no abecedário da Xuxa
+            <ul class="clue-description"><li>C de coração, na famosa canção <a href="https://www.letras.mus.br/xuxa/68541/">[3]</a></li></ul>
+          </li>
+          <li id="across-6"><span class="clue-number">6.</span> Carbono
+            <ul class="clue-description"><li>Elemento químico de número atômico 6, com símbolo "C" <a href="https://pt.wikipedia.org/wiki/Carbono">[4]</a></li></ul>
+          </li>
+          <li id="across-7"><span class="clue-number">7.</span> Fragmento aberto de um círculo
+            <ul class="clue-description"><li>Um círculo com sua metade cortada, fica parecendo um C</li></ul>
+          </li>
+          <li id="across-8"><span class="clue-number">8.</span> 300, em romanos
+            <ul class="clue-description"><li>Na numeração romana, o 100 é representado com C, e o 300 com CCC <a href="https://pt.wikipedia.org/wiki/Numeração_romana">[5]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="clue-section">
+        <h2>Vertical</h2>
+        <ol class="clue-list">
+          <li id="down-1"><span class="clue-number">1.</span> Linguagem de programação do UNIX
+            <ul class="clue-description"><li>C é o nome da linguagem <a href="https://pt.wikipedia.org/wiki/C_(linguagem_de_programação)">[6]</a></li></ul>
+          </li>
+          <li id="down-2"><span class="clue-number">2.</span> Limite de velocidade, por Einstein
+            <ul class="clue-description"><li>A velocidade da luz é representada pela letra "c" <a href="https://pt.wikipedia.org/wiki/Velocidade_da_luz">[7]</a></li></ul>
+          </li>
+          <li id="down-3"><span class="clue-number">3.</span> Símbolo para direitos autorais
+            <ul class="clue-description"><li>Direitos autorais são representados com a letra "c" dentro de um círculo <a href="https://pt.wikipedia.org/wiki/Direito_autoral">[8]</a></li></ul>
+          </li>
+          <li id="down-4"><span class="clue-number">4.</span> Cópia de e-mail, x2
+            <ul class="clue-description"><li>Ao redigir um e-mail, Cc é o campo para qual se define quais destinatários receberão uma cópia. Nessa dica, x2 significa então CcCc <a href="https://pt.wikipedia.org/wiki/E-mail#Características_do_e-mail">[9]</a></li></ul>
+          </li>
+          <li id="down-8"><span class="clue-number">8.</span> Celsius
+            <ul class="clue-description"><li>C é a unidade de medida para representar temperaturas em grau Celcius <a href="https://pt.wikipedia.org/wiki/Grau_Celsius">[10]</a></li></ul>
+          </li>
+          <li id="down-9"><span class="clue-number">9.</span> Carteira de motorista para caminhões
+            <ul class="clue-description"><li>A categoria "C" na carteira nacional de habilitacão é a que habilita a condução de transporte de carga <a href="https://pt.wikipedia.org/wiki/Carteira_Nacional_de_Habilitação#Descrição_das_categorias">[11]</a></li></ul>
+          </li>
+          <li id="down-10"><span class="clue-number">10.</span> Espaço negativo na logo do Carrefour
+            <ul class="clue-description"><li>Na logo da rede de mercados Carrefour, a letra "C" pode ser vista no espaço vazio entre as flechas <a href="https://pt.wikipedia.org/wiki/Carrefour#/media/Ficheiro:Carrefour_Belford_Roxo.jpg">[12]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+    </aside>
+  </div>
+
+  <nav class="puzzle-nav">
+    <a class="preview" href="b.html">
+      <span>❮</span>
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+    <a class="preview" href="d.html">
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+      <span>❯</span>
+    </a>
+  </nav>
+
+<div id="mobile-clue">
+  <span id="mobile-clue-number"></span>
+  <span id="mobile-clue-text"></span>
+</div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="../colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="../preview.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js"></script>
+</head>
+<body>
+
+<div class="content">
+  <h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+  <div class="actions">
+    <button id="check-puzzle" class="action">Verificar respostas</button>
+    <button id="reveal-puzzle" class="action">Revelar tudo</button>
+  </div>
+
+  <div id="completion-banner" class="banner hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-message"></p>
+  </div>
+
+  <!-- N -->
+  <div class="crossword-layout">
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1" data-across="1" data-down="1" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="2" data-across="2" data-down="2" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="3" data-across="3" data-down="1" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="4" data-across="3" data-down="4" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5" data-across="5" data-down="2" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6" data-across="6" data-down="1" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="7" data-across="7" data-down="7" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="8" data-across="8" data-down="2" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="9" data-across="9" data-down="1" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="10" data-across="10" data-down="10" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-across="10" data-down="2" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="11" data-across="11" data-down="1" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="12" data-across="12" data-down="2" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="13" data-across="13" data-down="1" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="14" data-across="14" data-down="2" data-solution="N">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+      <section class="clue-section">
+        <h2>Horizontal</h2>
+        <ol class="clue-list">
+          <li id="across-1"><span class="clue-number">1.</span> Natureza, no abecedário do Xuxa
+            <ul class="clue-description"><li>N de natureza, na famosa canção <a href="https://www.letras.mus.br/xuxa/68541/">[1]</a></li></ul>
+          </li>
+          <li id="across-2"><span class="clue-number">2.</span> Abertura em filmes Netflix
+            <ul class="clue-description"><li>Filmes da Netflix geralmente abrem com um N, logo do aplcativo <a href="https://pt.wikipedia.org/wiki/Netflix">[2]</a></li></ul>
+          </li>
+          <li id="across-3"><span class="clue-number">3.</span> Sigla para "Rede neural", em inglês
+            <ul class="clue-description"><li>Em inglês traduzida para Neural Network, ou NN <a href="https://en.wikipedia.org/wiki/Neural_network_(machine_learning)">[3]</a></li></ul>
+          </li>
+          <li id="across-5"><span class="clue-number">5.</span> Linha Namboku de metrô, em Tóquio
+            <ul class="clue-description"><li>A linha Namboku é representara pela letra N <a href="https://pt.wikipedia.org/wiki/Linha_Namboku_(Metro_de_Tóquio)">[4]</a></li></ul>
+          </li>
+          <li id="across-6"><span class="clue-number">6.</span> Música de Nando Reis com título de uma letra só
+            <ul class="clue-description"><li>"N" é a terceira música de seu álbum Sim e Não <a href="https://pt.wikipedia.org/wiki/Sim_e_Não#Faixas">[5]</a></li></ul>
+          </li>
+          <li id="across-7"><span class="clue-number">7.</span> Única letra em espanhol que pode possuir ~
+            <ul class="clue-description"><li>O til, é um sinal diacrítico, em que no espanhol é usado apenas na letra N <a href="https://pt.wikipedia.org/wiki/Til">[6]</a></li></ul>
+          </li>
+          <li id="across-8"><span class="clue-number">8.</span> Newton (unidade de medida)
+            <ul class="clue-description"><li>Essa únidade de medida é representada por N <a href="https://pt.wikipedia.org/wiki/Newton_(unidade)">[7]</a></li></ul>
+          </li>
+          <li id="across-9"><span class="clue-number">9.</span> Símbolo na lateral de tênis New Balance
+            <ul class="clue-description"><li>Tênis New Balance possui geralmente em sua lateral a marca N <a href="https://pt.wikipedia.org/wiki/New_Balance">[8]</a></li></ul>
+          </li>
+          <li id="across-10"><span class="clue-number">10.</span> 01001110 01001110
+            <ul class="clue-description"><li>No sistema de numeração binário, o código acima é a representação de NN em ASCII <a href="https://pt.wikipedia.org/wiki/Sistema_de_numeração_binário">[9]</a></li></ul>
+          </li>
+          <li id="across-11"><span class="clue-number">11.</span> Símbolo em objetos de prata de Londres forjados em 1728
+            <ul class="clue-description"><li>Na Europa, produtos de prata possuem uma marca para identificação, e em Londres, cada ano possui uma marca específica utilizando letras. Em 1728 a letra usada era N <a href="https://www.silvermakersmarks.co.uk/Dates/London/Cycle%201716-1735.html">[10]</a></li></ul>
+          </li>
+          <li id="across-12"><span class="clue-number">12.</span> Prefixo para "nano" em unidades de medidas
+            <ul class="clue-description"><li>A sigla n é usada para nano, como em nm, significando um nanometro <a href="https://pt.wikipedia.org/wiki/Nano">[11]</a></li></ul>
+          </li>
+          <li id="across-13"><span class="clue-number">13.</span> Quando riscado ao meio, símbolo para a moeda naira nigeriana
+            <ul class="clue-description"><li>A naira nigerina é representada com o símbolo ₦ <a href="https://pt.wikipedia.org/wiki/Naira">[12]</a></li></ul>
+          </li>
+          <li id="across-14"><span class="clue-number">14.</span> Nitrogênio
+            <ul class="clue-description"><li>Elemento químico de número atômico 7, com símbolo "N" <a href="https://pt.wikipedia.org/wiki/Azoto">[13]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="clue-section">
+        <h2>Vertical</h2>
+        <ol class="clue-list">
+          <li id="down-1"><span class="clue-number">1.</span> ⠝⠝⠝⠝⠝⠝
+            <ul class="clue-description"><li>No sistema de escrita braile, a letra N é representada por ⠝, neste caso seis vezes <a href="https://pt.wikipedia.org/wiki/Braille">[14]</a></li></ul>
+          </li>
+          <li id="down-2"><span class="clue-number">2.</span> -. -. -. -. -. -.
+            <ul class="clue-description"><li>Em código morse, o N é representado com um traço seguido de um ponto. Nessa dica, vemos 6 vez o N <a href="https://pt.wikipedia.org/wiki/Código_Morse">[15]</a></li></ul>
+          </li>
+          <li id="down-4"><span class="clue-number">4.</span> Norte, na bússola
+            <ul class="clue-description"><li>Em uma bússula o norte é marcado pela letra N <a href="https://pt.wikipedia.org/wiki/Bússola">[16]</a></li></ul>
+          </li>
+          <li id="down-7"><span class="clue-number">7.</span> Símbolo para os números naturais
+            <ul class="clue-description"><li>Números naturais são representados pela letra ℕ <a href="https://pt.wikipedia.org/wiki/Número_natural">[17]</a></li></ul>
+          </li>
+          <li id="down-10"><span class="clue-number">10.</span> Indicador de cavalo no xadrez, em notação internacional
+            <ul class="clue-description"><li>Na notação internacional, o cavalo é representado por N no xadrez <a href="https://pt.wikipedia.org/wiki/Notação_algébrica_de_xadrez#Nomeando_as_peças">[18]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+    </aside>
+  </div>
+
+  <nav class="puzzle-nav">
+    <a class="preview" href="m.html">
+      <span>❮</span>
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+    <a class="preview" href="o.html">
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+      <span>❯</span>
+    </a>
+  </nav>
+
+<div id="mobile-clue">
+  <span id="mobile-clue-number"></span>
+  <span id="mobile-clue-text"></span>
+</div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="../colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

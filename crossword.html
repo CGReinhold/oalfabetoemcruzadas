@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="./preview.png">
+
+<style>
+:root {
+    --cell-size: 48px;
+    --border-color: #222;
+    --blocked-color: #222;
+}
+
+body {
+    margin: 0;
+    padding: 32px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f7f7;
+    color: #111;
+}
+
+.page-title {
+    margin: 0 0 24px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.crossword-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* GRID */
+
+.crossword-grid {
+    display: grid;
+    grid-template-columns: repeat(8, var(--cell-size));
+    grid-template-rows: repeat(8, var(--cell-size));
+    border: 2px solid var(--border-color);
+    background: var(--border-color);
+    gap: 1px;
+}
+
+.cell {
+    position: relative;
+    background: white;
+    width: var(--cell-size);
+    height: var(--cell-size);
+    box-sizing: border-box;
+}
+
+/* Number in top-left corner */
+.cell[aria-label]::before {
+    content: attr(aria-label);
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Blocked square */
+.cell.blocked {
+    background: var(--blocked-color);
+}
+
+.cell.blocked::before {
+    content: "";
+}
+
+/* CLUES */
+
+.clues {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.clue-section {
+    margin-bottom: 24px;
+}
+
+.clue-section h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 6px;
+}
+
+.clue-list {
+    margin: 0;
+    padding-left: 0;
+    max-width: 370px;
+}
+
+.clue-list li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+    list-style-type: none;
+}
+
+.clue-number {
+    font-weight: 700;
+}
+</style>
+</head>
+<body>
+
+<h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+<!-- A -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Aerolíneas Argentinas</li>
+                <li><span class="clue-number">3.</span> Amor, no abecedário da Xuxa</li>
+                <li><span class="clue-number">4.</span> 10, em hexadecimal</li>
+                <li><span class="clue-number">5.</span> La</li>
+                <li><span class="clue-number">6.</span> Artigo feminino</li>
+                <li><span class="clue-number">7.</span> Bateria de 1.5V</li>
+                <li><span class="clue-number">10.</span> Emblema dos Vingadores</li>
+                <li><span class="clue-number">11.</span> Ás, no baralho</li>
+                <li><span class="clue-number">12.</span> Símbolo de anarquia</li>
+                <li><span class="clue-number">13.</span> Primeiro ponto em um segmento de reta</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Carteira de motorista para motos</li>
+                <li><span class="clue-number">2.</span> Adenina</li>
+                <li><span class="clue-number">3.</span> Grito ouvido em um filme de terror</li>
+                <li><span class="clue-number">4.</span> Abracadabra, sem as consoantes</li>
+                <li><span class="clue-number">8.</span> Tipo sanguíneo, junto com B, AB e O</li>
+                <li><span class="clue-number">9.</span> Botão da direita no controle do Nintendo Switch</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- B -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell" aria-label="14"></div>
+        <div class="cell" aria-label="15"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Bravo! Bravo! Bravo!</li>
+                <li><span class="clue-number">4.</span> Lado menos popular de um disco</li>
+                <li><span class="clue-number">5.</span> Baixinho, no abecedário da Xuxa</li>
+                <li><span class="clue-number">6.</span> Big Brother Brasil</li>
+                <li><span class="clue-number">9.</span> Carteira de motorista para carros</li>
+                <li><span class="clue-number">10.</span> Si</li>
+                <li><span class="clue-number">11.</span> Símbolo nos produtos da Beats</li>
+                <li><span class="clue-number">12.</span> Boro</li>
+                <li><span class="clue-number">13.</span> Voltar continuamente no Nintendo Switch</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> 12303291 em hexadecimal</li>
+                <li><span class="clue-number">2.</span> Segundo ponto em um segmento de reta</li>
+                <li><span class="clue-number">3.</span> 1 bit</li>
+                <li><span class="clue-number">5.</span> Queen-_, apelido de Beyoncé</li>
+                <li><span class="clue-number">7.</span> Tipo sanguíneo, junto com A, AB e O</li>
+                <li><span class="clue-number">8.</span> 221_, residência de Sherlock Holmes na Baker Street</li>
+                <li><span class="clue-number">10.</span> -... -... -...</li>
+                <li><span class="clue-number">14.</span> Bissexuais, na sigla da diversidade</li>
+                <li><span class="clue-number">15.</span> Plano executado quando o primeiro falha</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- C -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Chaos Computer Club</li>
+                <li><span class="clue-number">4.</span> Dó</li>
+                <li><span class="clue-number">5.</span> Coração, no abecedário da Xuxa</li>
+                <li><span class="clue-number">6.</span> Carbono</li>
+                <li><span class="clue-number">7.</span> Fragmento aberto de um círculo</li>
+                <li><span class="clue-number">8.</span> 300, em romanos</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Linguagem de programação do UNIX</li>
+                <li><span class="clue-number">2.</span> Limite de velocidade, por Einstein</li>
+                <li><span class="clue-number">3.</span> Símbolo para direitos autorais</li>
+                <li><span class="clue-number">4.</span> Cópia de e-mail, x2</li>
+                <li><span class="clue-number">8.</span> Celsius</li>
+                <li><span class="clue-number">9.</span> Carteira de motorista para caminhões</li>
+                <li><span class="clue-number">10.</span> Espaço negativo na logo do Carrefour</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- D -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell" aria-label="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Código de discagem direta a distância</li>
+                <li><span class="clue-number">4.</span> Docinho, no abecedário da Xuxa</li>
+                <li><span class="clue-number">5.</span> Coluna da rainha do xadrez</li>
+                <li><span class="clue-number">6.</span> Δ</li>
+                <li><span class="clue-number">7.</span> Única consoante em "ódio"</li>
+                <li><span class="clue-number">8.</span> Domingo, abreviação de uma letra</li>
+                <li><span class="clue-number">9.</span> Extensão de arquivo para dependências em C++</li>
+                <li><span class="clue-number">10.</span> Ré</li>
+                <li><span class="clue-number">11.</span> _20, dado com 5% de change para cada face</li>
+                <li><span class="clue-number">12.</span> Domain-driven Design</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Em inglês, iniciais dos irmãos de Sandman</li>
+                <li><span class="clue-number">2.</span> Dia da batalha na Normandia, na 2ᵃ guerra mundial</li>
+                <li><span class="clue-number">3.</span> Tenacious-_, banda de Jack Black</li>
+                <li><span class="clue-number">5.</span> 56797 em hexadecimal</li>
+                <li><span class="clue-number">13.</span> 500 em romanos</li>
+                <li><span class="clue-number">14.</span> Vitamina produzida por exposição solar</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- E -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell" aria-label="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Enfervecer, sem consoantes</li>
+                <li><span class="clue-number">5.</span> Placa de estacionamento</li>
+                <li><span class="clue-number">6.</span> TMA2-TriEtO</li>
+                <li><span class="clue-number">9.</span> Escola, no abecedário da Xuxa</li>
+                <li><span class="clue-number">10.</span> Mi</li>
+                <li><span class="clue-number">11.</span> . . . .</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> 15658734, em hexadecimal</li>
+                <li><span class="clue-number">2.</span> Leste, numa bússula inglesa</li>
+                <li><span class="clue-number">3.</span> Aproximadamente 2,71828</li>
+                <li><span class="clue-number">4.</span> Prefixo para livros digitais</li>
+                <li><span class="clue-number">7.</span> Código ISO da Estônia, pela metade</li>
+                <li><span class="clue-number">8.</span> Segunda pior categoria em uma tierlist</li>
+                <li><span class="clue-number">12.</span> Linha Oedo, em Tóquio</li>
+                <li><span class="clue-number">13.</span> Ícone azul do Internet Explorer</li>
+                <li><span class="clue-number">14.</span> Letra ausente no livro "La Disparition"</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- F -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> ..-. ..-. ..-. ..-.</li>
+                <li><span class="clue-number">5.</span> Fá</li>
+                <li><span class="clue-number">6.</span> Fantasy Filmfest</li>
+                <li><span class="clue-number">9.</span> Feijão, no abecedário da Xuxa</li>
+                <li><span class="clue-number">10.</span> "To pay respect"</li>
+                <li><span class="clue-number">11.</span> Flúor</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Branco absoluto, em hexadecimal</li>
+                <li><span class="clue-number">2.</span> Risada em coreano, ao contrário</li>
+                <li><span class="clue-number">3.</span> 0, no sistema de notas dos EUA</li>
+                <li><span class="clue-number">4.</span> Fahrenheit</li>
+                <li><span class="clue-number">7.</span> Ícone azul do Facebook</li>
+                <li><span class="clue-number">8.</span> Ultimo dígito no sistema hexadecimal</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- G -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Grinding Gear Games, produtora do jogo Path of Exile</li>
+                <li><span class="clue-number">4.</span> Grama (unidade de medida)</li>
+                <li><span class="clue-number">5.</span> Gente, no abecedário da Xuxa</li>
+                <li><span class="clue-number">6.</span> Tamanho grande, em peças de roupa</li>
+                <li><span class="clue-number">7.</span> Tamanho maior que grande, em peças de roupa</li>
+                <li><span class="clue-number">9.</span> Sol</li>
+                <li><span class="clue-number">10.</span> Ícone do app Google Search</li>
+                <li><span class="clue-number">11.</span> --. --. --.</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> 1 bilhão, de bytes por exemplo</li>
+                <li><span class="clue-number">2.</span> 5_, a quinta geração da tecnologia de rede móvel para celulares</li>
+                <li><span class="clue-number">3.</span> O mesmo que 9, em um display de 7 segmentos</li>
+                <li><span class="clue-number">4.</span> Tetraguanina</li>
+                <li><span class="clue-number">7.</span> Presidente do mundo, no Street Fighter</li>
+                <li><span class="clue-number">8.</span> Sigla antiga para "Ferro Fundido Nodular Grafitado", na Alemanha</li>
+                <li><span class="clue-number">11.</span> Constante gravitacional do universo</li>
+                <li><span class="clue-number">12.</span> Tecla para mover para última linha do arquivo, no vim</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- H -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Humano, no abecedário da Xuxa</li>
+                <li><span class="clue-number">2.</span> Linha Hibiya, em Tóquio</li>
+                <li><span class="clue-number">3.</span> Tags HTML para títulos</li>
+                <li><span class="clue-number">4.</span> Hidrogênio</li>
+                <li><span class="clue-number">5.</span> Livro francês de 2010, por Laurent Binet</li>
+                <li><span class="clue-number">8.</span> Sigla para bomba termonuclear</li>
+                <li><span class="clue-number">9.</span> Logo da Honda</li>
+                <li><span class="clue-number">10.</span> Símbolo comum em helipontos</li>
+                <li><span class="clue-number">11.</span> Tecla para "esquerda", no vim</li>
+                <li><span class="clue-number">12.</span> ....</li>
+                <li><span class="clue-number">13.</span> Fivela comum em cintos da Hermés</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Risada online comum, se removido as vogais</li>
+                <li><span class="clue-number">2.</span> Juntos verticalmente formam uma escada</li>
+                <li><span class="clue-number">6.</span> Abreviação de letra única para "hora"</li>
+                <li><span class="clue-number">7.</span> Última coluna no tabuleiro de xadrez</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- I -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> 3, em romanos</li>
+                <li><span class="clue-number">4.</span> Símbolo na camisa do Sr. Incrível</li>
+                <li><span class="clue-number">5.</span> Igualdade, no abecedário da Xuxa</li>
+                <li><span class="clue-number">6.</span> Linha de processadores Intel</li>
+                <li><span class="clue-number">7.</span> Iodo</li>
+                <li><span class="clue-number">8.</span> Inibir, sem consoantes</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Letra esmagada por uma luminária, na abertura da Pixar</li>
+                <li><span class="clue-number">2.</span> O que um código de barras pode parecer</li>
+                <li><span class="clue-number">3.</span> Linha Mita, em Tóquio</li>
+                <li><span class="clue-number">8.</span> Prefixo comum em produtos Apple</li>
+                <li><span class="clue-number">9.</span> Eu, em inglês</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- J -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Quadra de valetes, no pôquer</li>
+                <li><span class="clue-number">5.</span> Juventude, no abecedário da Xuxa</li>
+                <li><span class="clue-number">6.</span> Joule, unidade de medida</li>
+                <li><span class="clue-number">7.</span> .---</li>
+                <li><span class="clue-number">8.</span> _-Horror, subgênero do terror, consistindo apenas de filmes japoneses</li>
+                <li><span class="clue-number">9.</span> Letra que mais parece o gancho, do capitão gancho</li>
+                <li><span class="clue-number">10.</span> Junto com "Q", letra ausente na tabela periódica</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Tecla para "baixo", no vim</li>
+                <li><span class="clue-number">2.</span> Símbolo em objetos de prata de Londres forjados em 1983</li>
+                <li><span class="clue-number">3.</span> Risada em espanhol, sem vogais</li>
+                <li><span class="clue-number">4.</span> Milo _, rapper argentino que lançou seu primeiro álbum em 2023</li>
+                <li><span class="clue-number">8.</span> 5 pontos no Scrabble</li>
+                <li><span class="clue-number">10.</span> Logo do clube de futebol italiano Juventus</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- K -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Liberdade, no abecedário da Xuxa</li>
+                <li><span class="clue-number">2.</span> _-Pop, genêro musical coreano</li>
+                <li><span class="clue-number">3.</span> Potássio</li>
+                <li><span class="clue-number">4.</span> Sigla para "kilo", como em kilobyte</li>
+                <li><span class="clue-number">5.</span> Símbolo da linha Keikyū, em Tóquio</li>
+                <li><span class="clue-number">7.</span> Dupla de reis, no pôquer</li>
+                <li><span class="clue-number">8.</span> Símbolo estilizado na logo da Kodak</li>
+                <li><span class="clue-number">9.</span> Tecla para "cima", no vim</li>
+                <li><span class="clue-number">10.</span> Classe de estrelas anãs laranjas</li>
+                <li><span class="clue-number">11.</span> Ícone do aplicativo Kickstarter</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Longa risada online</li>
+                <li><span class="clue-number">2.</span> Junto com W e Y, letra adicionada ao alfebeto português no acordo ortográfico de 2009</li>
+                <li><span class="clue-number">4.</span> Botão para porões, em elevadores na Alemanha</li>
+                <li><span class="clue-number">6.</span> -.- -.-</li>
+                <li><span class="clue-number">9.</span> Kelvin (unidade de medida)</li>
+                <li><span class="clue-number">11.</span> Símbolo em objetos de prata de Londres forjados em 1587</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- L -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Liberdade, no abecedário da Xuxa</li>
+                <li><span class="clue-number">2.</span> Símbolo no chapéu do Luigi</li>
+                <li><span class="clue-number">3.</span> Principal antagonista em Death Note</li>
+                <li><span class="clue-number">4.</span> Tamanho grande de roupas, na Inglaterra</li>
+                <li><span class="clue-number">5.</span> Litro (unidade de medida)</li>
+                <li><span class="clue-number">6.</span> 01001100 01001100 01001100 01001100</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> .-.. .-.. .-.. .-.. .-.. .-..</li>
+                <li><span class="clue-number">7.</span> 50, em romanos</li>
+                <li><span class="clue-number">8.</span> Sinal feito com os dedos na testa para alguém que perdeu</li>
+                <li><span class="clue-number">9.</span> Tecla para "direita", no vim</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- M -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Molecagem, no abecedário da Xuxa</li>
+                <li><span class="clue-number">2.</span> Famoso logo em arcos dourados</li>
+                <li><span class="clue-number">3.</span> Código ISO de Myanmar</li>
+                <li><span class="clue-number">5.</span> Álbum de Marisa Monte (1989)</li>
+                <li><span class="clue-number">6.</span> Chefe de James Bond</li>
+                <li><span class="clue-number">7.</span> Filme dirigido por Fritz Lang</li>
+                <li><span class="clue-number">8.</span> Mister _, famoso ilusionista da década de 90</li>
+                <li><span class="clue-number">9.</span> Sigla para "mega", como em megabyte</li>
+                <li><span class="clue-number">10.</span> Sigla para "mili", como em mililitro ou miligrama</li>
+                <li><span class="clue-number">11.</span> Metro (unidade de medida)</li>
+                <li><span class="clue-number">12.</span> Símbolo para estação de metrô de Paris</li>
+                <li><span class="clue-number">13.</span> Disque _ para matar, filme de Hitchcock</li>
+                <li><span class="clue-number">14.</span> 1000, em romanos</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Murmuro apreciando uma barra de chocolate</li>
+                <li><span class="clue-number">2.</span> -- -- -- -- -- --</li>
+                <li><span class="clue-number">4.</span> Símbolo no chapéu do Mario</li>
+                <li><span class="clue-number">5.</span> Nova linha de processadores da Apple</li>
+                <li><span class="clue-number">7.</span> Tamanho médio de blusa</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- N -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Natureza, no abecedário do Xuxa</li>
+                <li><span class="clue-number">2.</span> Abertura em filmes Netflix</li>
+                <li><span class="clue-number">3.</span> Sigla para "Rede neural", em inglês</li>
+                <li><span class="clue-number">5.</span> Linha Namboku de metrô, em Tóquio</li>
+                <li><span class="clue-number">6.</span> Música de Nando Reis</li>
+                <li><span class="clue-number">7.</span> Única letra em espanhol que pode possuir ~</li>
+                <li><span class="clue-number">8.</span> Newton (unidade de medida)</li>
+                <li><span class="clue-number">9.</span> Símbolo na lateral de tênis New Balance</li>
+                <li><span class="clue-number">10.</span> 01001110 01001110</li>
+                <li><span class="clue-number">11.</span> Símbolo em objetos de prata de Londres forjados em 1728</li>
+                <li><span class="clue-number">12.</span> Prefixo para "nano" em unidades de medidas</li>
+                <li><span class="clue-number">13.</span> Quando riscado ao meio, símbolo para a moeda naira nigeriana</li>
+                <li><span class="clue-number">14.</span> Nitrogênio</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> ⠝⠝⠝⠝⠝⠝</li>
+                <li><span class="clue-number">2.</span> -. -. -. -. -. -.</li>
+                <li><span class="clue-number">4.</span> Norte, na bússola</li>
+                <li><span class="clue-number">7.</span> Símbolo para os números naturais</li>
+                <li><span class="clue-number">10.</span> Indicador de cavalo no xadrez, em notação internacional</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- O -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Orientação a Objetos</li>
+                <li><span class="clue-number">3.</span> Obrigado, no abecedário da Xuxa</li>
+                <li><span class="clue-number">4.</span> Logo do Opera</li>
+                <li><span class="clue-number">5.</span> _+, tipo sanguíneo mais comum no mundo</li>
+                <li><span class="clue-number">6.</span> Artigo masculino</li>
+                <li><span class="clue-number">7.</span> "Love", no tênis</li>
+                <li><span class="clue-number">8.</span> Frequentemente confundido com o número 0</li>
+                <li><span class="clue-number">9.</span> Oxigênio</li>
+                <li><span class="clue-number">10.</span> Letra que é mais fácil de se desenhar com um compasso</li>
+                <li><span class="clue-number">11.</span> Símbolo do infinito, cortado ao meio</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Botão da direita no controle do Playstation</li>
+                <li><span class="clue-number">2.</span> Símbolo de "Sim", no Japão</li>
+                <li><span class="clue-number">3.</span> Protocolo, sem as consoantes</li>
+                <li><span class="clue-number">4.</span> Vogal prolongada por um narardor durante um gol</li>
+                <li><span class="clue-number">11.</span> 1/5 do símbolo das olipíadas</li>
+                <li><span class="clue-number">12.</span> 1/4 da logo da Audi</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- P -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Projeto político pedagógico</li>
+                <li><span class="clue-number">4.</span> Proteção, no abecedário da Xuxa</li>
+                <li><span class="clue-number">5.</span> Tag para parágrafo, no HTML</li>
+                <li><span class="clue-number">6.</span> Π</li>
+                <li><span class="clue-number">7.</span> Símbolo para Pokedólares</li>
+                <li><span class="clue-number">8.</span> Parceria público-privada</li>
+                <li><span class="clue-number">11.</span> Símbolo usado para direitos de gravações de áudio</li>
+                <li><span class="clue-number">12.</span> Tamanho pequeno, em peças de roupa</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> .--. .--. .--. .--. .--. .--.</li>
+                <li><span class="clue-number">2.</span> Existe no padre, no papa, e no bispo, mas não no cardeal</li>
+                <li><span class="clue-number">3.</span> Fósforo</li>
+                <li><span class="clue-number">5.</span> Políticas públicas</li>
+                <li><span class="clue-number">9.</span> Tecla para colar, no vim</li>
+                <li><span class="clue-number">10.</span> Atalho para imprimir no Windows, junto com Ctrl</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- Q -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell" aria-label="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="15"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Fundo de investimento mais popular da Invesco</li>
+                <li><span class="clue-number">4.</span> Letra de 6 pontos no Scrabble</li>
+                <li><span class="clue-number">5.</span> Quero-quero, no abecedário da Xuxa</li>
+                <li><span class="clue-number">6.</span> Tag HTML para citação</li>
+                <li><span class="clue-number">7.</span> Símbolo em objetos de prata de Londres forjados em 1593</li>
+                <li><span class="clue-number">8.</span> _-tip, nome popular em inglês para cotonete</li>
+                <li><span class="clue-number">9.</span> Queer, na sigla da diversidade</li>
+                <li><span class="clue-number">10.</span> Letra utilizada para identificar cada quarto do ano</li>
+                <li><span class="clue-number">11.</span> Símbolo para números racionais</li>
+                <li><span class="clue-number">12.</span> Primeira letra em um teclado comum</li>
+                <li><span class="clue-number">13.</span> Abreviação para "quick question"</li>
+                <li><span class="clue-number">15.</span> Indicador de dama no xadrez, em notação internacional</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Abreviação de "quê"</li>
+                <li><span class="clue-number">2.</span> Logo do site Quora</li>
+                <li><span class="clue-number">3.</span> 01010001</li>
+                <li><span class="clue-number">4.</span> Quadra de rainhas, no pôquer</li>
+                <li><span class="clue-number">5.</span> --.- --.- --.-</li>
+                <li><span class="clue-number">9.</span> ⠟</li>
+                <li><span class="clue-number">12.</span> Quebec, no alfabeto fonético NATO</li>
+                <li><span class="clue-number">13.</span> Rntidade onipotente, sarcástica e enigmática da franquia Star Trek</li>
+                <li><span class="clue-number">14.</span> Símbolo para moeda guatemalteca</li>
+                <li><span class="clue-number">15.</span> Junto com "J", letra ausente na tabela periódica</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- R -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Filme indiano sucesso de bilheteria em 2022</li>
+                <li><span class="clue-number">4.</span> Riacho, no abecedário da Xuxa</li>
+                <li><span class="clue-number">5.</span> Símbolo para marca registrada</li>
+                <li><span class="clue-number">6.</span> Logo da Rockstar Games</li>
+                <li><span class="clue-number">7.</span> Símbolo para o conjunto dos números reais</li>
+                <li><span class="clue-number">8.</span> Errar, sem as vogais</li>
+                <li><span class="clue-number">11.</span> Indicador alfabético para rei no xadrez</li>
+                <li><span class="clue-number">12.</span> _ U Mine? Hit de Arctic Monkeys</li>
+                <li><span class="clue-number">13.</span> Letra na blusa de Jesse e James, da equipe Rocket</li>
+                <li><span class="clue-number">14.</span> Botões traseiros no controle do Xbox, geralmente utilizado para correr em jogos</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> .-. .-. .-. .-. .-. .-.</li>
+                <li><span class="clue-number">2.</span> Letra usada para representar resistencia eletrica</li>
+                <li><span class="clue-number">3.</span> Símbolo em objetos de prata de Londres forjados em 1812</li>
+                <li><span class="clue-number">5.</span> Sigla para Roraima</li>
+                <li><span class="clue-number">9.</span> Ícone para o app do banco Revolut</li>
+                <li><span class="clue-number">10.</span> Linguagem de programação amplamente utilizada para análise estatística e visualização de dados</li>
+                <li><span class="clue-number">12.</span> George __ Martin, autor de Game of Thrones</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- S -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Som da cobra (onomatopeia)</li>
+                <li><span class="clue-number">4.</span> Saudade, no abecedário da Xuxa</li>
+                <li><span class="clue-number">5.</span> Sigla para Espelhamento Sub Superficial</li>
+                <li><span class="clue-number">8.</span> Sul, na bússola</li>
+                <li><span class="clue-number">9.</span> Segundo (unidade de medida)</li>
+                <li><span class="clue-number">10.</span> ... ... ...</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Melhor classificação em uma tierlist</li>
+                <li><span class="clue-number">2.</span> Linha de celulares Samsung Galaxy</li>
+                <li><span class="clue-number">3.</span> O mesmo que 5, em um display de 7 segmentos</li>
+                <li><span class="clue-number">4.</span> Linha Shinjuku, em Tóquio</li>
+                <li><span class="clue-number">6.</span> Símbolo que cortado representa dólar</li>
+                <li><span class="clue-number">7.</span> Enxofre</li>
+                <li><span class="clue-number">8.</span> O que ß representa em alemão</li>
+                <li><span class="clue-number">10.</span> Linha de trens municipais em Berlin</li>
+                <li><span class="clue-number">11.</span> Navio de Teseu, por J.J. Abrams</li>
+                <li><span class="clue-number">12.</span> Símbolo na camisa do Super-Homem</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- T -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> - - - - -</li>
+                <li><span class="clue-number">6.</span> Zona do rosto</li>
+                <li><span class="clue-number">7.</span> Terra, no abecedário da Xuxa</li>
+                <li><span class="clue-number">8.</span> Posição corporal usada para se equilibrar em uma corda</li>
+                <li><span class="clue-number">9.</span> Gíria para camisa, em inglês</li>
+                <li><span class="clue-number">10.</span> Sinal feito com as mãos para pedir tempo</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> _-800, ciborgue interpretado por Arnold Schwawzenegger no Exterminador do futuro</li>
+                <li><span class="clue-number">2.</span> Símbolo para torque</li>
+                <li><span class="clue-number">3.</span> Trato de seis timinas</li>
+                <li><span class="clue-number">4.</span> Aparencia da cabeça de um tubarão martelo</li>
+                <li><span class="clue-number">5.</span> Sinal feito com os dedos para espandar demônios</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- U -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Universo, no abecedário da Xuxa</li>
+                <li><span class="clue-number">2.</span> Ícone do aplicativo Urban Sports Club</li>
+                <li><span class="clue-number">3.</span> Tag HTML para texto não articulado</li>
+                <li><span class="clue-number">4.</span> Última vogal do alfabeto</li>
+                <li><span class="clue-number">5.</span> _2, banda do hit Beautiful day</li>
+                <li><span class="clue-number">6.</span> Sigla para metrô na Alemanha</li>
+                <li><span class="clue-number">7.</span> Vogal ausente na palavra "padeiro"</li>
+                <li><span class="clue-number">8.</span> Urânio</li>
+                <li><span class="clue-number">9.</span> Símbolo matemático de união</li>
+                <li><span class="clue-number">10.</span> Uniform, no alfabéto fonético NATO</li>
+                <li><span class="clue-number">11.</span> Universidade de Utrecht, nos Países Baixos</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Onomatopeia para vaia</li>
+                <li><span class="clue-number">2.</span> Começo da música "Já sei namorar", dos Tribalistas</li>
+                <li><span class="clue-number">11.</span> Abreviação para "você", em inglês</li>
+                <li><span class="clue-number">12.</span> Letra na língua portuguesa que teve o trema (¨) removido em 2009</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- V -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Século do fim da dinastia Jin</li>
+                <li><span class="clue-number">2.</span> Vitória, no abecedário da Xuxa</li>
+                <li><span class="clue-number">3.</span> Cantor no grupo BTS</li>
+                <li><span class="clue-number">4.</span> 5, em romanos</li>
+                <li><span class="clue-number">5.</span> Escala de dificuldade no bouldering</li>
+                <li><span class="clue-number">6.</span> Unidade de medida para voltagem</li>
+                <li><span class="clue-number">7.</span> Símbolo da paz, com os dedos</li>
+                <li><span class="clue-number">8.</span> _ de Vingança, HQ por Alan Moore</li>
+                <li><span class="clue-number">9.</span> Vanádio</li>
+                <li><span class="clue-number">10.</span> Tipo de decote, em algumas camisas</li>
+                <li><span class="clue-number">11.</span> Uma das opções de resposta para perguntas de verdadeiro ou falso</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Ville Valo, cantor finlandês</li>
+                <li><span class="clue-number">2.</span> Vice-versa</li>
+                <li><span class="clue-number">5.</span> Jogo indie de 2010, pela metade</li>
+                <li><span class="clue-number">6.</span> ...- ...- ...-</li>
+                <li><span class="clue-number">11.</span> Formação clássica de patos voando em bando</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- W -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Tungstênio</li>
+                <li><span class="clue-number">2.</span> Oeste, numa bússula inglesa</li>
+                <li><span class="clue-number">3.</span> Ícone da Wikipedia</li>
+                <li><span class="clue-number">4.</span> Símbolo que riscado representa a moeda won</li>
+                <li><span class="clue-number">5.</span> Tecla para avançar uma palavra, no vim</li>
+                <li><span class="clue-number">6.</span> Junto com K e Y, letra adicionada ao alfebeto português no acordo ortográfico de 2009</li>
+                <li><span class="clue-number">7.</span> Únidade de medida para watt</li>
+                <li><span class="clue-number">8.</span> Símbolo no chapéu do Wario</li>
+                <li><span class="clue-number">9.</span> Um par de V conectados</li>
+                <li><span class="clue-number">10.</span> Willy Wonka</li>
+                <li><span class="clue-number">12.</span> Walter White</li>
+                <li><span class="clue-number">14.</span> Símbolo em objetos de prata de Londres forjados em 1996</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> World Wide Web, x2</li>
+                <li><span class="clue-number">2.</span> .-- .-- .-- .-- .-- .--</li>
+                <li><span class="clue-number">8.</span> Tecla para andar para frente, no Counter-Strike</li>
+                <li><span class="clue-number">11.</span> Logo do Wu-Tang Clan</li>
+                <li><span class="clue-number">12.</span> Quarto álbum da Wanessa Camargo</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- X -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Álbum de Ed Sheeran (2014)</li>
+                <li><span class="clue-number">2.</span> Xuxa, no abecedário da Xuxa</li>
+                <li><span class="clue-number">3.</span> Eixo das absissas</li>
+                <li><span class="clue-number">4.</span> Cromossomo carregado por todos</li>
+                <li><span class="clue-number">5.</span> Símbolo de "não" no Japão</li>
+                <li><span class="clue-number">6.</span> Arquivo-_, série de alienígenas dos anos 90</li>
+                <li><span class="clue-number">7.</span> Lil Nas _, cantor famoso pela música Old Town Road</li>
+                <li><span class="clue-number">8.</span> Ponto cruz, no bordado</li>
+                <li><span class="clue-number">9.</span> Projeto _, comédia adolecente de 2012</li>
+                <li><span class="clue-number">10.</span> 10, em romanos</li>
+                <li><span class="clue-number">11.</span> _-Men, famosa HQ de super-heróis</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Indica o local do tesouro</li>
+                <li><span class="clue-number">2.</span> Novo nome do Twitter</li>
+                <li><span class="clue-number">3.</span> Botão para fechar janelas</li>
+                <li><span class="clue-number">4.</span> Botão de cima, no controle do Nintendo Switch</li>
+                <li><span class="clue-number">5.</span> Símbolo luminoso no Xbox</li>
+                <li><span class="clue-number">6.</span> The __, banda inglesa conhecida pela música "Intro"</li>
+                <li><span class="clue-number">7.</span> Gíria digital para "beijos"</li>
+                <li><span class="clue-number">10.</span> The _ Factor, programa de talentos famoso nos EUA</li>
+                <li><span class="clue-number">11.</span> Filme protagonizado por Mia Goth</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- Y -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Logo do Yahoo!</li>
+                <li><span class="clue-number">2.</span> Botão da esquerda no controle do Nintendo Switch</li>
+                <li><span class="clue-number">3.</span> Símbolo que cortado representa a moeda yen, ou yuon</li>
+                <li><span class="clue-number">4.</span> Abreviaçao de "Por que" em inglês</li>
+                <li><span class="clue-number">5.</span> Ítrio</li>
+                <li><span class="clue-number">6.</span> Jogo do Pokémon que introduziu o Mega Heracross</li>
+                <li><span class="clue-number">7.</span> Outra forma como a geração dos millenials é conhecida</li>
+                <li><span class="clue-number">8.</span> Admitância elétrica</li>
+                <li><span class="clue-number">9.</span> Cromossomo ausente em mais ou menos metada da população</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Conjunção aditiva, em espanhol</li>
+                <li><span class="clue-number">2.</span> Eixo das ordenadas</li>
+                <li><span class="clue-number">3.</span> Album de Amaro Freitas (2024)</li>
+                <li><span class="clue-number">4.</span> Copiar a linha inteira, no vim</li>
+                <li><span class="clue-number">7.</span> Yeah Yeah Yeahs (banda)</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<hr/>
+
+<!-- Z -->
+<div class="crossword-layout">
+    <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="1"></div>
+        <div class="cell" aria-label="2"></div>
+        <div class="cell" aria-label="3"></div>
+        <div class="cell" aria-label="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="6"></div>
+        <div class="cell" aria-label="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" aria-label="10"></div>
+        <div class="cell" aria-label="11"></div>
+        <div class="cell" aria-label="12"></div>
+        <div class="cell" aria-label="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+
+        <section class="clue-section">
+            <h2>Horizontal</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Onomatopeia de sono</li>
+                <li><span class="clue-number">5.</span> Eixo das cotas</li>
+                <li><span class="clue-number">6.</span> Sigla para componentes com blindagem metálica dos dois lados</li>
+                <li><span class="clue-number">8.</span> Guerra mundial _, filme com Brad Pitt</li>
+                <li><span class="clue-number">9.</span> Símbolo para números inteiros</li>
+                <li><span class="clue-number">10.</span> --.. --.. --.. --..</li>
+            </ol>
+        </section>
+
+        <section class="clue-section">
+            <h2>Vertical</h2>
+            <ol class="clue-list">
+                <li><span class="clue-number">1.</span> Thriller político vencedor do Oscar de melhor filme em língua estrangeira (1970)</li>
+                <li><span class="clue-number">2.</span> Geração nascida entre 1997 e 2012</li>
+                <li><span class="clue-number">3.</span> Dragon Ball _, sequência para série original com Goku</li>
+                <li><span class="clue-number">4.</span> Abreviação para atualmente, em alemão</li>
+                <li><span class="clue-number">6.</span> __ Top, banda de rock</li>
+                <li><span class="clue-number">7.</span> O mesmo que 2, em um display de 7 segmentos</li>
+                <li><span class="clue-number">9.</span> Zapping Zone, programa de TV da Disney nos anos 2000</li>
+                <li><span class="clue-number">11.</span> Quantidade de prótons em um átomo</li>
+                <li><span class="clue-number">12.</span> Símbolo do Zorro</li>
+                <li><span class="clue-number">13.</span> Zum-zum-zum, no abecedário da Xuxa</li>
+            </ol>
+        </section>
+
+    </aside>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

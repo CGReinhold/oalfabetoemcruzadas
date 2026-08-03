@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="../preview.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js"></script>
+</head>
+<body>
+
+<div class="content">
+  <h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+  <div class="actions">
+    <button id="check-puzzle" class="action">Verificar respostas</button>
+    <button id="reveal-puzzle" class="action">Revelar tudo</button>
+  </div>
+
+  <div id="completion-banner" class="banner hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-message"></p>
+  </div>
+
+  <!-- X -->
+  <div class="crossword-layout">
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1" data-across="1" data-down="1" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="2" data-across="2" data-down="2" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="3" data-across="3" data-down="3" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="4" data-across="4" data-down="4" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5" data-across="5" data-down="5" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6" data-across="6" data-down="6" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="7" data-across="7" data-down="7" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="8" data-across="8" data-down="6" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="9" data-across="9" data-down="7" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="10" data-across="10" data-down="10" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="11" data-across="11" data-down="11" data-solution="X">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+      <section class="clue-section">
+        <h2>Horizontal</h2>
+        <ol class="clue-list">
+          <li id="across-1"><span class="clue-number">1.</span> Álbum de Ed Sheeran (2014)
+            <ul class="clue-description"><li>O álbum é chamado "x" <a href="https://pt.wikipedia.org/wiki/X_(álbum_de_Ed_Sheeran)">[1]</a></li></ul>
+          </li>
+          <li id="across-2"><span class="clue-number">2.</span> Xuxa, no abecedário da Xuxa
+            <ul class="clue-description"><li>X é Xuxa, na famosa canção <a href="https://www.letras.mus.br/xuxa/68541/">[2]</a></li></ul>
+          </li>
+          <li id="across-3"><span class="clue-number">3.</span> Eixo das absissas
+            <ul class="clue-description"><li>É o eixo X <a href="https://pt.wikipedia.org/wiki/Sistema_de_coordenadas_cartesiano">[3]</a></li></ul>
+          </li>
+          <li id="across-4"><span class="clue-number">4.</span> Cromossomo carregado por todos
+            <ul class="clue-description"><li>É o cromossomo X <a href="https://pt.wikipedia.org/wiki/Cromossomo#Cariótipo">[4]</a></li></ul>
+          </li>
+          <li id="across-5"><span class="clue-number">5.</span> Símbolo de "não" no Japão
+            <ul class="clue-description"><li>O não é representado por um X com os braços</li></ul>
+          </li>
+          <li id="across-6"><span class="clue-number">6.</span> Arquivo-_, série de alienígenas dos anos 90
+            <ul class="clue-description"><li>Série chamada Arquivo-X <a href="https://pt.wikipedia.org/wiki/The_X-Files">[5]</a></li></ul>
+          </li>
+          <li id="across-7"><span class="clue-number">7.</span> Lil Nas _, cantor famoso pela música Old Town Road
+            <ul class="clue-description"><li>O artista se chama Lil Nas X <a href="https://pt.wikipedia.org/wiki/Lil_Nas_X">[6]</a></li></ul>
+          </li>
+          <li id="across-8"><span class="clue-number">8.</span> Ponto cruz, no bordado
+            <ul class="clue-description"><li>O ponto cruz é uma forma de bordado em formato de X <a href="https://pt.wikipedia.org/wiki/Ponto-cruz">[7]</a></li></ul>
+          </li>
+          <li id="across-9"><span class="clue-number">9.</span> Projeto _, comédia adolecente de 2012
+            <ul class="clue-description"><li>O filme é chamado Projeto X <a href="https://pt.wikipedia.org/wiki/Project_X">[8]</a></li></ul>
+          </li>
+          <li id="across-10"><span class="clue-number">10.</span> Século em que inicia a dinastia Song, na China
+            <ul class="clue-description"><li>A dinastia Song iniciou no século X <a href="https://pt.wikipedia.org/wiki/Dinastia_Sung">[9]</a></li></ul>
+          </li>
+          <li id="across-11"><span class="clue-number">11.</span> _-Men, famosa HQ de super-heróis
+            <ul class="clue-description"><li>A HQ se chama X-Men <a href="https://pt.wikipedia.org/wiki/X-Men">[10]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="clue-section">
+        <h2>Vertical</h2>
+        <ol class="clue-list">
+          <li id="down-1"><span class="clue-number">1.</span> Indica o local do tesouro
+            <ul class="clue-description"><li>A letra X indica o local do tesouro</li></ul>
+          </li>
+          <li id="down-2"><span class="clue-number">2.</span> Novo nome do Twitter
+            <ul class="clue-description"><li>Atualmente chamado de X <a href="https://pt.wikipedia.org/wiki/Twitter">[11]</a></li></ul>
+          </li>
+          <li id="down-3"><span class="clue-number">3.</span> Botão para fechar janelas em sistemas Windows
+            <ul class="clue-description"><li>Nos sistemas Windows, a letra X é usada para fechar janelas</li></ul>
+          </li>
+          <li id="down-4"><span class="clue-number">4.</span> Botão de cima, no controle do Nintendo Switch
+            <ul class="clue-description"><li>O botão de cima no controle é representado com um "X" <a href="https://pt.wikipedia.org/wiki/Nintendo_Switch#/media/Ficheiro:Nintendo_Switch_Portable.png">[12]</a></li></ul>
+          </li>
+          <li id="down-5"><span class="clue-number">5.</span> Símbolo luminoso no Xbox
+            <ul class="clue-description"><li>O botão possui um X luminoso <a href="https://pt.wikipedia.org/wiki/Xbox">[13]</a></li></ul>
+          </li>
+          <li id="down-6"><span class="clue-number">6.</span> The __, banda inglesa conhecida pela música "Intro"
+            <ul class="clue-description"><li>A banda é chamada The xx <a href="https://pt.wikipedia.org/wiki/The_xx">[14]</a></li></ul>
+          </li>
+          <li id="down-7"><span class="clue-number">7.</span> Gíria digital para "beijos"
+            <ul class="clue-description"><li>A gíria é "xx"</li></ul>
+          </li>
+          <li id="down-10"><span class="clue-number">10.</span> The _ Factor, programa de talentos famoso nos EUA
+            <ul class="clue-description"><li>O programa é chamado The X Factor <a href="https://pt.wikipedia.org/wiki/The_X_Factor_(Reino_Unido)">[15]</a></li></ul>
+          </li>
+          <li id="down-11"><span class="clue-number">11.</span> Filme protagonizado por Mia Goth
+            <ul class="clue-description"><li>O filme é chamado X <a href="https://pt.wikipedia.org/wiki/X_(filme)">[16]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+    </aside>
+  </div>
+
+  <nav class="puzzle-nav">
+    <a class="preview" href="w.html">
+      <span>❮</span>
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+    <a class="preview" href="y.html">
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+      <span>❯</span>
+    </a>
+  </nav>
+
+<div id="mobile-clue">
+  <span id="mobile-clue-number"></span>
+  <span id="mobile-clue-text"></span>
+</div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="../colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

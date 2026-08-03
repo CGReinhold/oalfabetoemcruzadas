@@ -1,0 +1,3810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="./preview.png">
+<link rel="stylesheet" href="style.css">
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.documentElement.style.setProperty("--scale", Math.min(0.35, 0.35 * window.innerWidth / 1200));
+
+  window.onresize = (event) => {
+    document.documentElement.style.setProperty("--scale", Math.min(0.35, 0.35 * window.innerWidth / 1200));
+  };
+});
+</script>
+</head>
+<body>
+
+<div class="content">
+  <div class="header-banner">
+  <!-- O -->
+  <div style="display: flex;">
+    <!-- O -->
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1"></div>
+      <div class="cell" data-number="2"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="3"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="4"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="7"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="8"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="9"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="10"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="11"></div>
+      <div class="cell" data-number="12"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+    </div>
+  </div>
+
+  <!-- ALFABETO -->
+  <div style="display: flex;">
+    <!-- A -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- L -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- F -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- A -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- B -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell" data-number="14"></div>
+    <div class="cell" data-number="15"></div>
+    <div class="cell"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- E -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell" data-number="14"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- T -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- O -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+  </div>
+
+  <!-- EM -->
+  <div style="display: flex;">
+    <!-- E -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell" data-number="14"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- M -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="14"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+  </div>
+
+  <!-- CRUZADAS -->
+  <div style="display: flex;">
+    <!-- C -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- R -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="14"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- U -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- Z -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- A -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- D -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell" data-number="14"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- A -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="13"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+    <!-- S -->
+    <div class="crossword-grid">
+    <!-- Row 1 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 2 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="1"></div>
+    <div class="cell" data-number="2"></div>
+    <div class="cell" data-number="3"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 3 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="4"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 4 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="5"></div>
+    <div class="cell" data-number="6"></div>
+    <div class="cell" data-number="7"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 5 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="8"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 6 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="9"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 7 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell" data-number="10"></div>
+    <div class="cell" data-number="11"></div>
+    <div class="cell" data-number="12"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+
+    <!-- Row 8 -->
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    <div class="cell blocked"></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="project-description">
+    <p>
+      De acordo com a <a href="https://pt.wikipedia.org/wiki/Palavras_cruzadas">Wikipedia</a>:
+    </p>
+    <cite>
+      O jogo de palavras cruzadas é um passatempo bastante difundido. Consiste de várias linhas formadas por quadrados em branco, algumas na vertical e outras na horizontal, que se cruzam umas com as outras. Cada linha deve ser preenchida por uma palavra, e cada palavra deve ser descoberta através de dicas que acompanham as cruzadas. Ao se preencher uma das linhas, automaticamente se preenche alguns quadrados das outras linhas que a cruzam, tornando mais fácil sua resolução.
+    </cite>
+    <p>
+      Inspirado nesse jogo, e na questão: "Por que palavras cruzadas nunca possuem dicas de palavras com uma só letra?", decidi criar minha própria versão, explorando as regras para um jogo menos desafiador.
+    </p>
+    <p>
+      Letras avulsas estão presentes na nossa vida o tempo todo, e essa versão do jogo busca desafiar o jogador em, ao invés de encontrar a resposta com base na dica, contemplar as dicas com base na resposta, geralmente óbvia.
+    </p>
+    <p>
+      Para jogar, basta escolher qualquer letra abaixo.
+    </p>
+  </div>
+
+  <div class="letter-gallery">
+    <a href="letras/a.html" class="letter-card mini-grid">
+      <div class="crossword-grid ">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/b.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell" data-number="14"></div>
+        <div class="cell" data-number="15"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/c.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/d.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell" data-number="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/e.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell" data-number="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/f.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/g.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/h.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/i.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/j.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/k.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/l.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/m.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/n.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/o.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/p.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/q.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell" data-number="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="15"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/r.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/s.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/t.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/u.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/v.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/w.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="14"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/x.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/y.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+
+    <a href="letras/z.html" class="letter-card mini-grid">
+      <div class="crossword-grid">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="1"></div>
+        <div class="cell" data-number="2"></div>
+        <div class="cell" data-number="3"></div>
+        <div class="cell" data-number="4"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="5"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="6"></div>
+        <div class="cell" data-number="7"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="8"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="9"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell" data-number="10"></div>
+        <div class="cell" data-number="11"></div>
+        <div class="cell" data-number="12"></div>
+        <div class="cell" data-number="13"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

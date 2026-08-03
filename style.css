@@ -1,0 +1,447 @@
+:root {
+  --cell-size: clamp(28px, 11vw, 48px);
+  --border-color: #222;
+  --blocked-color: #222;
+  --background: #f7f7f7;
+  --text: #111;
+  --grid: #222;
+  --cell: white;
+  --selected: #d8ebff;
+  --current: #8ec5ff;
+  --clue-active: #d8ebff;
+  --banner-success: #d7f7d7;
+  --banner-warning: #fff4c7;
+  --correct: #1976d2;
+  --incorrect: #ffc9c9;
+  --scale: 0.2;
+  color-scheme: light;
+}
+
+@font-face {
+  font-family: 'Hoover Regular';
+  src: url('./Hoover_Complete/Fonts/OTF/Hoover-Regular.otf');
+  src: local('Hoover Regular'), 
+        local('Hoover'), 
+        url('./Hoover_Complete/Fonts/OTF/Hoover-Regular.otf') format('truetype'),
+        url('./Hoover_Complete/Fonts/OTF/Hoover-Regular.otf#font') format('svg'); 
+}
+
+html {
+  background: var(--background);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  max-width: 100%;
+  font-family: 'Hoover Regular', Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 0 32px;
+  border: 8px solid var(--blocked-color);
+}
+
+.content {
+  max-width: 1200px;
+  width: 100%;
+  margin-bottom: 64px;
+  margin-top: 64px;
+  min-height: calc(100vh - 182px);
+}
+
+.header-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(var(--scale));
+  background-color: var(--blocked-color);
+  margin: -500px 0;
+}
+
+.project-description {
+  margin: 4rem 0;
+  max-width: 1000px;
+  font-size: 20px;
+  text-align: justify;
+}
+
+.project-description cite {
+  display: inline-block;
+  font-size: 16px;
+  padding-left: 16px;
+  font-weight: 500;
+}
+
+.actions {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 16px;
+  justify-content: flex-end;
+}
+
+.action {
+  border-image:  url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAYAAAAcaxDBAAABdklEQVR4Xu3cwY6CUBBEUfz/j9ZxqePA63BjxnhM2HUKcqjX7rhs23b9ufz+FrhMcO7DQPfFgE4atTALdAFpMnIadBQwebIPmT1agbs+r3Yo0BM7FehvPA2NVwnQN4M+3+5hRTry8yMPdNjgoyMPFOhQIB6fNvTh9nbo+R0K9KDRGurIxwJxnIYCjQXiOA0FGgvEcRoKNBaI4zQUaCwQx2ko0FggjtNQoLFAHKehQGOBOE5DgcYCcZyGAo0F4jgNBRoLxHEaCjQWiOM0FGgsEMdpKNBYII7TUKCxQBynoUBjgThOQ4HGAnGchgKNBeI4DQUaC8RxGgo0FojjNBRoLBDHaSjQWCCO01CgsUAcp6FAY4E4TkOBxgJxnIYCjQXiOA3976Dx831XnG8wx+8bKNBYII579XngU/9y8fN9XBzQ+JUBBRoLxHErn1i3UwfoQAdYK6NAV5QGM0AHWCujK6DPOXbqjizQldoNZoAOsFZGga4oDWZuXAGUDR3zXSoAAAAASUVORK5CYII=') 28 /  28px / 0 round;
+  border-width:  8px;
+  border-style:  solid; 
+  background-color: transparent;
+  cursor: pointer;
+  padding: 0 6px 8px 0;
+  transition: .1s;
+  color: var(--text);
+}
+
+.action:hover {
+  transform: translateY(-2px);
+}
+
+.page-title {
+  margin: 0 0 24px;
+  font-size: 2rem;
+  font-weight: 700;
+  background-color: var(--blocked-color);
+  width: fit-content;
+}
+
+.page-title a {
+  text-decoration: none;
+  color: var(--background);
+  padding: 8px;
+}
+
+.banner.hidden {
+  display: none;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 8px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate(var(--drift), 110vh) rotate(720deg);
+  }
+}
+
+.crossword-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* GRID */
+
+.crossword-grid {
+  display: grid;
+  grid-template-columns: repeat(8, var(--cell-size));
+  grid-template-rows: repeat(8, var(--cell-size));
+  border: 2px solid var(--border-color);
+  background: var(--border-color);
+  gap: 1px;
+}
+
+.cell {
+  position: relative;
+  background: var(--cell);
+  width: var(--cell-size);
+  height: var(--cell-size);
+  box-sizing: border-box;
+}
+
+/* Number in top-left corner */
+.cell[data-number]::before {
+  content: attr(data-number);
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Blocked square */
+.cell.blocked {
+  background: var(--grid);
+}
+
+.cell.blocked::before {
+  content: "";
+}
+
+.cell input{
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--text);
+  text-transform: uppercase;
+  outline: none;
+  padding: 0;
+}
+
+.cell.selected{
+  background: var(--selected);
+}
+
+.cell.current{
+  background: var(--current);
+}
+
+.clue-list li.active {
+  background: var(--clue-active);
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+.cell.correct input {
+  color: var(--correct);
+  font-weight: 700;
+}
+
+.cell.incorrect {
+  background: var(--incorrect);
+}
+
+/* CLUES */
+
+.clues {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.clue-section {
+  margin-bottom: 24px;
+}
+
+.clue-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 6px;
+}
+
+.clue-list {
+  margin: 0;
+  padding-left: 0;
+  max-width: 370px;
+}
+
+.clue-list li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+  list-style-type: none;
+}
+
+.clue-number {
+  font-weight: 700;
+}
+
+.clue-description {
+  padding: 4px 0 0 24px;
+  font-style: italic;
+  font-size: small;
+  display: none;
+}
+
+.letter-gallery {
+  display: flex;
+  flex-flow: wrap;
+  justify-content: space-around;
+  gap: 24px;
+}
+
+.letter-card {
+  text-decoration: none;
+  color: inherit;
+  transition: .1s;
+}
+
+.letter-card:hover {
+  transform: translateY(-4px);
+}
+
+.letter-card .crossword-grid {
+  grid-template-columns: repeat(8, calc(var(--cell-size) / 2));
+  grid-template-rows: repeat(8, calc(var(--cell-size) / 2));
+}
+
+.letter-card .cell {
+  width: calc(var(--cell-size) / 2);
+  height: calc(var(--cell-size) / 2);
+  font-size: 6px;
+}
+
+.letter-card .cell[data-number]::before {
+  font-size: 0.5rem;
+}
+
+
+.crossword-grid--mini {
+  --cell-size: 6px;
+}
+
+.crossword-grid--mini input,
+.crossword-grid--mini .cell::before {
+    display: none;
+}
+
+.puzzle-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 24px 0 32px;
+}
+
+.preview {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  padding: 12px;
+  border-radius: 10px;
+  transition: background .2s;
+  cursor: pointer;
+  transition: .1s;
+}
+
+.preview:hover {
+  transform: translateY(-2px);
+}
+
+.preview span {
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+#mobile-clue {
+  display: none;
+}
+
+.footer {
+  width: calc(100vw - 32px);
+  background: var(--blocked-color);
+  color: var(--background);
+  padding: 16px;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.footer span {
+  padding: 0 32px;
+}
+
+.footer a {
+  color: var(--background);
+  font-weight: 600;
+}
+
+@media (max-width: 850px) {
+  .crossword-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hide {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  #mobile-clue {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    padding: 16px;
+    background: var(--background);
+    border-top: 1px solid #ccc;
+    font-size: 1rem;
+    font-weight: 600;
+    display: none;
+    z-index: 1000;
+  }
+
+  #mobile-clue.visible {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+  }
+}
+
+
+@media print {
+  body {
+    background: white;
+    color: black;
+    font-size: small;
+  }
+
+  .navigation,
+  .back-button,
+  .next-button,
+  .banner,
+  button {
+    display: none;
+  }
+
+  .crossword-layout {
+    display: block;
+  }
+
+  .crossword-grid {
+    display: inline-grid;
+    margin: 0 auto;
+    margin-bottom: 24px;
+  }
+
+  .cell {
+    border: 1px solid #222;
+  }
+
+  .cell input {
+    color: #222;
+  }
+
+  .cell.blocked {
+    background: #222 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .selected,
+  .current,
+  .active {
+    background: transparent !important;
+  }
+
+  a {
+    color: black;
+    text-decoration: none;
+  }
+
+  li {
+    margin: 0;
+  }
+}

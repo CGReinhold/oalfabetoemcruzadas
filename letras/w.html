@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="../preview.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js"></script>
+</head>
+<body>
+
+<div class="content">
+  <h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+  <div class="actions">
+    <button id="check-puzzle" class="action">Verificar respostas</button>
+    <button id="reveal-puzzle" class="action">Revelar tudo</button>
+  </div>
+
+  <div id="completion-banner" class="banner hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-message"></p>
+  </div>
+
+  <!-- W -->
+  <div class="crossword-layout">
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1" data-across="1" data-down="1" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="2" data-across="2" data-down="2" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="3" data-across="3" data-down="1" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="4" data-across="4" data-down="2" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5" data-across="5" data-down="1" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6" data-across="6" data-down="2" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="7" data-across="7" data-down="1" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="8" data-across="8" data-down="8" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="9" data-across="9" data-down="2" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="10" data-across="10" data-down="1" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="11" data-across="10" data-down="11" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="12" data-across="12" data-down="12" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-across="12" data-down="2" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="13" data-across="13" data-down="1" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="14" data-across="14" data-down="2" data-solution="W">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+      <section class="clue-section">
+        <h2>Horizontal</h2>
+        <ol class="clue-list">
+          <li id="across-1"><span class="clue-number">1.</span> Tungstênio
+            <ul class="clue-description"><li>Elemento químico de número atômico 74, com símbolo "W" <a href="https://pt.wikipedia.org/wiki/Tungstênio">[1]</a></li></ul>
+          </li>
+          <li id="across-2"><span class="clue-number">2.</span> Oeste, numa bússula inglesa
+            <ul class="clue-description"><li>Leste em inglês traduz-se para "west". Um uma bússula, fica "W" <a href="https://en.wikipedia.org/wiki/Compass#/media/File:2016_Busola.JPG">[2]</a></li></ul>
+          </li>
+          <li id="across-3"><span class="clue-number">3.</span> Ícone da Wikipedia
+            <ul class="clue-description"><li>O ícone da wikipedia é um W <a href="https://pt.wikipedia.org/wiki/Wikipédia">[3]</a></li></ul>
+          </li>
+          <li id="across-4"><span class="clue-number">4.</span> Símbolo que riscado representa a moeda won
+            <ul class="clue-description"><li>Representados pelo símbolo ₩ <a href="https://pt.wikipedia.org/wiki/Won_sul-coreano">[4]</a></li></ul>
+          </li>
+          <li id="across-5"><span class="clue-number">5.</span> Tecla para avançar uma palavra, no vim
+            <ul class="clue-description"><li>Para isso utiliza-se o comando "w"</li></ul>
+          </li>
+          <li id="across-6"><span class="clue-number">6.</span> Junto com K e Y, letra adicionada ao alfebeto português no acordo ortográfico de 2009
+            <ul class="clue-description"><li>A letra W também foi adicionada ao português nesse acordo ortográfico que só entrou em vigor no Brasil em 2008 <a href="https://pt.wikipedia.org/wiki/Acordo_Ortográfico_de_1990#Bases">[5]</a></li></ul>
+          </li>
+          <li id="across-7"><span class="clue-number">7.</span> Únidade de medida para watt
+            <ul class="clue-description"><li>A unidade de medida usada é w <a href="https://pt.wikipedia.org/wiki/Watt">[6]</a></li></ul>
+          </li>
+          <li id="across-8"><span class="clue-number">8.</span> Símbolo no chapéu do Wario
+            <ul class="clue-description"><li>O Wario possui o emblema W no chapéu <a href="https://pt.wikipedia.org/wiki/Wario">[7]</a></li></ul>
+          </li>
+          <li id="across-9"><span class="clue-number">9.</span> Um par de V conectados
+            <ul class="clue-description"><li>Um par de V é um W</li></ul>
+          </li>
+          <li id="across-10"><span class="clue-number">10.</span> Willy Wonka
+            <ul class="clue-description"><li>Suas iniciais são WW <a href="https://pt.wikipedia.org/wiki/Willy_Wonka">[8]</a></li></ul>
+          </li>
+          <li id="across-12"><span class="clue-number">12.</span> Walter White
+            <ul class="clue-description"><li>Suas iniciais são WW <a href="https://pt.wikipedia.org/wiki/Walter_White">[9]</a></li></ul>
+          </li>
+          <li id="across-14"><span class="clue-number">14.</span> Símbolo em objetos de prata de Londres forjados em 1996
+            <ul class="clue-description"><li>Na Europa, produtos de prata possuem uma marca para identificação, e em Londres, cada ano possui uma marca específica utilizando letras. Em 1996 a letra usada era W <a href="https://www.silvermakersmarks.co.uk/Dates/London/Cycle%201975-1999.html">[10]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="clue-section">
+        <h2>Vertical</h2>
+        <ol class="clue-list">
+          <li id="down-1"><span class="clue-number">1.</span> World Wide Web, x2
+            <ul class="clue-description"><li>Conhecido como WWW. Duplicado ficaria WWWWWW <a href="https://pt.wikipedia.org/wiki/World_Wide_Web">[11]</a></li></ul>
+          </li>
+          <li id="down-2"><span class="clue-number">2.</span> .-- .-- .-- .-- .-- .--
+            <ul class="clue-description"><li>Em código morse, o W é representado com um ponto seguido de dois traços. Nessa dica, vemos 6 vez o W <a href="https://pt.wikipedia.org/wiki/Código_Morse">[12]</a></li></ul>
+          </li>
+          <li id="down-8"><span class="clue-number">8.</span> Tecla para andar para frente, no Counter-Strike
+            <ul class="clue-description"><li>Geralmente utilizando a tecla "w" do teclado</li></ul>
+          </li>
+          <li id="down-11"><span class="clue-number">11.</span> Logo do Wu-Tang Clan
+            <ul class="clue-description"><li>Grupo de hip-hop com a logo W <a href="https://pt.wikipedia.org/wiki/Wu-Tang_Clan">[13]</a></li></ul>
+          </li>
+          <li id="down-12"><span class="clue-number">12.</span> Quarto álbum da Wanessa Camargo
+            <ul class="clue-description"><li>O Álbum se chama W <a href="https://pt.wikipedia.org/wiki/W_(álbum)">[14]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+    </aside>
+  </div>
+
+  <nav class="puzzle-nav">
+    <a class="preview" href="v.html">
+      <span>❮</span>
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+    <a class="preview" href="x.html">
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+      <span>❯</span>
+    </a>
+  </nav>
+
+<div id="mobile-clue">
+  <span id="mobile-clue-number"></span>
+  <span id="mobile-clue-text"></span>
+</div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="../colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

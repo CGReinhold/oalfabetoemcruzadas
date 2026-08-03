@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="../preview.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js"></script>
+</head>
+<body>
+
+<div class="content">
+  <h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+  <div class="actions">
+    <button id="check-puzzle" class="action">Verificar respostas</button>
+    <button id="reveal-puzzle" class="action">Revelar tudo</button>
+  </div>
+
+  <div id="completion-banner" class="banner hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-message"></p>
+  </div>
+
+  <!-- A -->
+  <div class="crossword-layout">
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1" data-across="1" data-down="1" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="2" data-across="1" data-down="2" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="3" data-across="3" data-down="3" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="4" data-across="4" data-down="4" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5" data-across="5" data-down="3" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6" data-across="6" data-down="4" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="7" data-across="7" data-down="3" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="8" data-across="7" data-down="8" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="9" data-across="7" data-down="9" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-across="7" data-down="4" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="10" data-across="10" data-down="3" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="11" data-across="11" data-down="4" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="12" data-across="12" data-down="3" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="13" data-across="13" data-down="4" data-solution="A">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+      <section class="clue-section">
+        <h2>Horizontal</h2>
+        <ol class="clue-list">
+          <li id="across-1"><span class="clue-number">1.</span> Alcoólicos Anônimos
+            <ul class="clue-description"><li>Conhecidos pela sigla AA <a href="https://pt.wikipedia.org/wiki/Alcoólicos_Anónimos">[1]</a></li></ul>
+          </li>
+          <li id="across-3"><span class="clue-number">3.</span> Amor, no abecedário da Xuxa
+            <ul class="clue-description"><li>A de amor, na famosa canção <a href="https://www.letras.mus.br/xuxa/68541/">[2]</a></li></ul>
+          </li>
+          <li id="across-4"><span class="clue-number">4.</span> 10, em hexadecimal
+            <ul class="clue-description"><li>No sistema de numeração hexadecimal, o dígito que vem após o 9 é o "A", ao invés de 10 <a href="https://pt.wikipedia.org/wiki/Sistema_de_numeração_hexadecimal">[3]</a></li></ul>
+          </li>
+          <li id="across-5"><span class="clue-number">5.</span> Lá
+            <ul class="clue-description"><li>Na nomenclatura de notas em língua anglo-saxônicas, o lá é representado como um "A" <a href="https://pt.wikipedia.org/wiki/Nota_musical#Nomenclatura_das_notas_em_línguas_anglo-saxônicas">[4]</a></li></ul>
+          </li>
+          <li id="across-6"><span class="clue-number">6.</span> Artigo definido feminino, no singular 
+            <ul class="clue-description"><li>"a", como usado na frase "Ganhamos a bicicleta que esperávamos" <a href="https://pt.wikipedia.org/wiki/Artigo_(gramática)#Tipos_de_artigos_do_português">[5]</a></li></ul>
+          </li>
+          <li id="across-7"><span class="clue-number">7.</span> Bateria de 1.5V
+            <ul class="clue-description"><li>AAAA, Tipo de pilha mais comum em aparelhos pequenos <a href="https://pt.wikipedia.org/wiki/Pilha_AAAA">[6]</a></li></ul>
+          </li>
+          <li id="across-10"><span class="clue-number">10.</span> Emblema dos Vingadores
+            <ul class="clue-description"><li>No universo cinematográfico da Marvel, o logotipo dos vingadores é representado por um "A" estilizado <a href="https://pt.wikipedia.org/wiki/Vingadores_(Universo_Cinematográfico_Marvel)#/media/Ficheiro:Symbol_from_Marvel's_The_Avengers_logo.svg">[7]</a></li></ul>
+          </li>
+          <li id="across-11"><span class="clue-number">11.</span> Ás, no baralho
+            <ul class="clue-description"><li>Carta do baralho com a figura de um "A" <a href="https://pt.wikipedia.org/wiki/Ás">[8]</a></li></ul>
+          </li>
+          <li id="across-12"><span class="clue-number">12.</span> Símbolo de anarquia
+            <ul class="clue-description"><li>O anarquismo é frequentemente representado com a letra "A" circulada <a href="https://pt.wikipedia.org/wiki/Anarquismo#/media/Ficheiro:Anarchy-symbol.svg">[9]</a></li></ul>
+          </li>
+          <li id="across-13"><span class="clue-number">13.</span> Primeiro ponto em um segmento de reta
+            <ul class="clue-description"><li>A letra "A" é frequentemente utilizada para representar o primeiro ponto em um segmento de reta <a href="https://pt.wikipedia.org/wiki/Reta#Segmento_de_reta#Extensões">[10]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="clue-section">
+        <h2>Vertical</h2>
+        <ol class="clue-list">
+          <li id="down-1"><span class="clue-number">1.</span> Carteira de motorista para motocicletas
+            <ul class="clue-description"><li>A categoria "A" na carteira nacional de habilitacão é a que habilita a condução de veículos motorizados de 2 ou 3 rodas <a href="https://pt.wikipedia.org/wiki/Carteira_Nacional_de_Habilitação#Descrição_das_categorias">[11]</a></li></ul>
+          </li>
+          <li id="down-2"><span class="clue-number">2.</span> Adenina
+            <ul class="clue-description"><li>Uma das quatro bases nitrogenadas encontradas no DNA, geralmente representado com a letra "A" <a href="https://pt.wikipedia.org/wiki/Adenina#Derivados">[12]</a></li></ul>
+          </li>
+          <li id="down-3"><span class="clue-number">3.</span> Grito ouvido em um filme de terror
+            <ul class="clue-description"><li>"AAAAA", é o grito que ouvimos em uma cena de susto durante um filme de terror</li></ul>
+          </li>
+          <li id="down-4"><span class="clue-number">4.</span> Abracadabra, sem as consoantes
+            <ul class="clue-description"><li>Removendo as letras b, r, c e d da palavra abracadabra, sobram apenas as letras "Aaaaa"</li></ul>
+          </li>
+          <li id="down-8"><span class="clue-number">8.</span> _24, produtora de filmes responsável por distribuir sucessos como A Bruxa, O Lagosta e Hereditário
+            <ul class="clue-description"><li>A24 é o nome da produtora <a href="https://pt.wikipedia.org/wiki/A24_(produtora)">[13]</a></li></ul>
+          </li>
+          <li id="down-9"><span class="clue-number">9.</span> Botão da direita no controle do Nintendo Switch
+            <ul class="clue-description"><li>O botão direito no controle é representado com um "A" <a href="https://pt.wikipedia.org/wiki/Nintendo_Switch#/media/Ficheiro:Nintendo_Switch_Portable.png">[14]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+    </aside>
+  </div>
+
+  <nav class="puzzle-nav">
+    <div></div>
+    <a class="preview" href="b.html">
+      <div class="crossword-grid crossword-grid--mini">
+          <!-- Row 1 -->
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+
+          <!-- Row 2 -->
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+
+          <!-- Row 3 -->
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+
+          <!-- Row 4 -->
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+
+          <!-- Row 5 -->
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+
+          <!-- Row 6 -->
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+
+          <!-- Row 7 -->
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+
+          <!-- Row 8 -->
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+          <div class="cell blocked"></div>
+
+      </div>
+      <span>❯</span>
+    </a>
+  </nav>
+
+<div id="mobile-clue">
+  <span id="mobile-clue-number"></span>
+  <span id="mobile-clue-text"></span>
+</div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="../colofao.html">colofão</a></span>
+</div>
+</body>
+</html>

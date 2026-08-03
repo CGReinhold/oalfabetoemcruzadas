@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O alfabeto em cruzadas</title>
+<meta property="og:image" content="../preview.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js"></script>
+</head>
+<body>
+
+<div class="content">
+  <h1 class="page-title"><a href="../index.html">O Alfabeto em Cruzadas</a></h1>
+
+  <div class="actions">
+    <button id="check-puzzle" class="action">Verificar respostas</button>
+    <button id="reveal-puzzle" class="action">Revelar tudo</button>
+  </div>
+
+  <div id="completion-banner" class="banner hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-message"></p>
+  </div>
+
+  <!-- M -->
+  <div class="crossword-layout">
+    <div class="crossword-grid">
+      <!-- Row 1 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 2 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="1" data-across="1" data-down="1" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="2" data-across="2" data-down="2" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 3 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="3" data-across="3" data-down="1" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-number="4" data-across="3" data-down="4" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="5" data-across="5" data-down="5" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell" data-across="5" data-down="2" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 4 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="6" data-across="6" data-down="1" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="7" data-across="7" data-down="7" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="8" data-across="8" data-down="2" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 5 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="9" data-across="9" data-down="1" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="10" data-across="10" data-down="2" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 6 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="11" data-across="11" data-down="1" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="12" data-across="12" data-down="2" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 7 -->
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="13" data-across="13" data-down="1" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell" data-number="14" data-across="14" data-down="2" data-solution="M">
+        <input maxlength="1" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+
+      <!-- Row 8 -->
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+      <div class="cell blocked"></div>
+    </div>
+
+    <!-- CLUES -->
+    <aside class="clues">
+      <section class="clue-section">
+        <h2>Horizontal</h2>
+        <ol class="clue-list">
+          <li id="across-1"><span class="clue-number">1.</span> Molecagem, no abecedário da Xuxa
+            <ul class="clue-description"><li>M de molecagem, na famosa canção <a href="https://www.letras.mus.br/xuxa/68541/">[1]</a></li></ul>
+          </li>
+          <li id="across-2"><span class="clue-number">2.</span> Famoso logo em arcos dourados
+            <ul class="clue-description"><li>Arcos Dourados é a maior franquia do McDonald's, usando o mesmo logo com um M dourado <a href="https://pt.wikipedia.org/wiki/Arcos_Dorados">[2]</a></li></ul>
+          </li>
+          <li id="across-3"><span class="clue-number">3.</span> Código ISO de Myanmar
+            <ul class="clue-description"><li>O código ISO de Myanmar é MM <a href="https://pt.wikipedia.org/wiki/ISO_3166-2:MM">[3]</a></li></ul>
+          </li>
+          <li id="across-5"><span class="clue-number">5.</span> Álbum de Marisa Monte (1989)
+            <ul class="clue-description"><li>MM é o nome do álbum, fazendo referência as iniciais da cantora <a href="https://pt.wikipedia.org/wiki/MM_(álbum)">[4]</a></li></ul>
+          </li>
+          <li id="across-6"><span class="clue-number">6.</span> Chefe de James Bond
+            <ul class="clue-description"><li>O personagem se chama simplesmente M <a href="https://pt.wikipedia.org/wiki/M_(James_Bond)">[5]</a></li></ul>
+          </li>
+          <li id="across-7"><span class="clue-number">7.</span> Filme dirigido por Fritz Lang
+            <ul class="clue-description"><li>O filme é chamado M - O vampiro de Düsseldorf <a href="https://pt.wikipedia.org/wiki/M_-_Eine_Stadt_sucht_einen_Mörder">[6]</a></li></ul>
+          </li>
+          <li id="across-8"><span class="clue-number">8.</span> Mister _, famoso ilusionista da década de 90
+            <ul class="clue-description"><li>Mister M é o nome de palco do ilusionista Val Valentino <a href="https://pt.wikipedia.org/wiki/Val_Valentino">[7]</a></li></ul>
+          </li>
+          <li id="across-9"><span class="clue-number">9.</span> Sigla para "mega", como em megabyte
+            <ul class="clue-description"><li>A sigla M é usada para mega, como em MB, significando um milhão <a href="https://pt.wikipedia.org/wiki/Mega">[8]</a></li></ul>
+          </li>
+          <li id="across-10"><span class="clue-number">10.</span> Sigla para "mili", como em mililitro ou miligrama
+            <ul class="clue-description"><li>A sigla m é usada para mili, como em ms, significando um milésimo <a href="https://pt.wikipedia.org/wiki/Mega">[9]</a></li></ul>
+          </li>
+          <li id="across-11"><span class="clue-number">11.</span> Metro (unidade de medida)
+            <ul class="clue-description"><li>Essa únidade de medida é representada por m <a href="https://pt.wikipedia.org/wiki/Metro">[10]</a></li></ul>
+          </li>
+          <li id="across-12"><span class="clue-number">12.</span> Símbolo para estação de metrô de Paris
+            <ul class="clue-description"><li>As estações são representadas por um M, de "Métropolitain" <a href="https://pt.wikipedia.org/wiki/Metropolitano_de_Paris">[11]</a></li></ul>
+          </li>
+          <li id="across-13"><span class="clue-number">13.</span> Disque _ para matar, filme de Hitchcock
+            <ul class="clue-description"><li>Disque M para Matar, é o filme lançado pelo diretor em 1954 <a href="https://pt.wikipedia.org/wiki/Dial_M_for_Murder">[12]</a></li></ul>
+          </li>
+          <li id="across-14"><span class="clue-number">14.</span> 1000, em romanos
+            <ul class="clue-description"><li>Na numeração romana, o 1000 é representado com M <a href="https://pt.wikipedia.org/wiki/Numeração_romana">[13]</a></li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="clue-section">
+        <h2>Vertical</h2>
+        <ol class="clue-list">
+          <li id="down-1"><span class="clue-number">1.</span> Murmuro apreciando uma barra de chocolate
+            <ul class="clue-description"><li>Geralmente utilizando a onomatopeia mmmmmm</li></ul>
+          </li>
+          <li id="down-2"><span class="clue-number">2.</span> -- -- -- -- -- --
+            <ul class="clue-description"><li>Em código morse, o M é representado com 2 traços. Nessa dica, vemos 6 vez o M <a href="https://pt.wikipedia.org/wiki/Código_Morse">[14]</a></li></ul>
+          </li>
+          <li id="down-4"><span class="clue-number">4.</span> Símbolo no chapéu do Mario
+            <ul class="clue-description"><li>A letra M está estampada no seu chapéu <a href="https://pt.wikipedia.org/wiki/Super_Mario_Galaxy#/media/Ficheiro:Super_Mario_Galaxy_capa.png">[15]</a></li></ul>
+          </li>
+          <li id="down-5"><span class="clue-number">5.</span> Nova linha de processadores da Apple
+            <ul class="clue-description"><li>Em 2020 a Apple lança a linha M de processadores, com o M1 <a href="https://pt.wikipedia.org/wiki/Apple_M1">[16]</a></li></ul>
+          </li>
+          <li id="down-7"><span class="clue-number">7.</span> Tamanho médio de blusa
+            <ul class="clue-description"><li>Frequentemente representadas pela letra M</li></ul>
+          </li>
+        </ol>
+      </section>
+
+    </aside>
+  </div>
+
+  <nav class="puzzle-nav">
+    <a class="preview" href="l.html">
+      <span>❮</span>
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+    </a>
+    <a class="preview" href="n.html">
+      <div class="crossword-grid crossword-grid--mini">
+        <!-- Row 1 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 2 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 3 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 4 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 5 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 6 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 7 -->
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+
+        <!-- Row 8 -->
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+        <div class="cell blocked"></div>
+      </div>
+      <span>❯</span>
+    </a>
+  </nav>
+
+<div id="mobile-clue">
+  <span id="mobile-clue-number"></span>
+  <span id="mobile-clue-text"></span>
+</div>
+</div>
+
+<div class="footer">
+  <span>Veja aqui o <a href="../colofao.html">colofão</a></span>
+</div>
+</body>
+</html>
